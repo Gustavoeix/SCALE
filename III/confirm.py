@@ -5,7 +5,9 @@ def predict(V,m,n):
  if m=='pade':
   out=[]
   for a in V:
-   c=classic(list(map(s.Integer,a)))
+   try:c=classic(list(map(s.Integer,a)))
+   except IndexError:
+    print("SymPy IndexError",a,file=sys.stderr);c=[0]
    out.append(project(a,([-x/c[0] for x in c[:0:-1]],[]),n) if len(c)>1 and c[0] else [])
   return out
  if m=='single':return infer(V,n,m)

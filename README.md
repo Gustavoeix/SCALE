@@ -1,5 +1,7 @@
 # SCALE — Foundations of Intelligence Compression and Amplification
 
+[Checkpoint III · descoberta autônoma, resultados e MIAT 0.3](III/README.md)
+
 [Checkpoint II · relatório consolidado, provas e experimentos](II/README.md)
 
 ## Arquivo do primeiro ciclo
