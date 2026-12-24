@@ -1,5 +1,9 @@
 # SCALE — Foundations of Intelligence Compression and Amplification
 
+[Checkpoint II · relatório consolidado, provas e experimentos](II/README.md)
+
+## Arquivo do primeiro ciclo
+
 Checkpoint científico 01 · exploração teórica e piloto simbólico
 
 **O resultado central é condicional.** Quando estratégias precificam de forma diferente um mesmo conjunto de derivações, certificados nos extremos limitam simultaneamente o erro de todas as estratégias intermediárias. Com variação de inclinações W em domínio unitário, a bisseção adaptativa garante erro uniforme ε com O(1+√(W/ε)) consultas. A ordem é necessária no modelo de testemunhas consultadas. Isso não demonstra amplificação de um LLM.
