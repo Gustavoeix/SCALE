@@ -1,0 +1,1 @@
+Transfer to all previously unused n from 19 to 36. Fixed old tasks generate a library. Compare checks and time including reinstantiation. Require equal or higher decisions and lower total time before recommending caching. Nonunit ablation. Exploratory, after main results.
