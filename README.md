@@ -1,3 +1,5 @@
+[SCALE V · Local model trial, theory and negative results](V/README.md)
+
 # SCALE IV · Agentless Intelligence Amplification and Algorithmic Proof Information
 
 [Scientific report](research/report.md) · [Network proofs](theory/network.md) · [Proof information and MIAT 0.4](theory/information.md) · [Evidence audit](research/audit.md) · [PRISM trial specification](integrations/PRISM.md)
