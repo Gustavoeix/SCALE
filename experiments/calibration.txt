@@ -1,0 +1,6 @@
+4060 1090 ((3, 4, 1), (4, 5, 1), (5, 1, 2))
+3 None [True, True, True]
+4 None [True, True, True, True]
+5 None [False, False, False, False, False]
+8 None [False, False, False, False, False, False, False, False]
+corrected family verified through m=20
