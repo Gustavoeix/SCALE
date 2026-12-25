@@ -1,0 +1,1 @@
+Exploratory transfer 300..307, new star topology. Base and hint one call. Tree-style split by y sign, constrained choice per branch then selection, three calls. Graph-style merge y and z from two prompted local selections, two calls. Compare exact correctness, total input and calls. No hyperparameter changes.
