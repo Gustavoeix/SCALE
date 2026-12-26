@@ -1,0 +1,28 @@
+scan model 12 yes@1,8,24,48 0 0 0 1 empty 0 checks 575 ms 313.2
+scan zero 12 yes@1,8,24,48 0 0 1 2 empty 0 checks 549 ms 430.9
+scan random 60 yes@1,8,24,48 0 0 0 4 empty 0 checks 2849 ms 1527.3
+cut model 12 yes@1,8,24,48 0 2 2 3 empty 2 checks 447 ms 305.2
+cut zero 12 yes@1,8,24,48 0 2 2 3 empty 2 checks 459 ms 377.4
+cut random 60 yes@1,8,24,48 0 4 15 17 empty 10 checks 2172 ms 1404.6
+center model 12 yes@1,8,24,48 0 1 2 4 empty 2 checks 426 ms 291.1
+center zero 12 yes@1,8,24,48 0 1 1 2 empty 2 checks 486 ms 391.1
+center random 60 yes@1,8,24,48 0 1 10 11 empty 10 checks 2417 ms 1788.1
+orbit model 12 yes@1,8,24,48 0 2 3 4 empty 8 checks 182 ms 204.0
+orbit zero 12 yes@1,8,24,48 0 2 3 4 empty 8 checks 156 ms 185.8
+orbit random 60 yes@1,8,24,48 0 13 16 20 empty 40 checks 855 ms 905.2
+orbit-center model 12 yes@1,8,24,48 0 3 3 4 empty 8 checks 134 ms 170.5
+orbit-center zero 12 yes@1,8,24,48 0 2 3 4 empty 8 checks 164 ms 215.8
+orbit-center random 60 yes@1,8,24,48 0 10 11 20 empty 40 checks 840 ms 1016.3
+(16, 4, 4) ['empty', None] 13
+(17, 4, 4) ['yes', 116] 4
+(18, 4, 4) ['empty', None] 13
+(21, 3, 7) ['yes', 386] 5
+(23, 3, 7) ['empty', None] 4
+(25, 3, 8) ['empty', None] 7
+(27, 3, 8) ['empty', None] 11
+(29, 4, 5) ['empty', None] 8
+(31, 4, 5) ['empty', None] 8
+(33, 4, 5) ['empty', None] 17
+(35, 5, 5) ['yes', 76210] 8
+(37, 5, 5) ['yes', 75578] 36
+seeds [741, 163, 9.55115151600694]

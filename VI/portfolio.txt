@@ -1,0 +1,8 @@
+1 True Counter({'empty': 8, 'yes': 4}) direct 0 distinct 12 checks 134 tokens 741 163 seconds 9.551 0.191
+1 False Counter({'empty': 8, 'yes': 4}) direct 0 distinct 12 checks 134 tokens 741 163 seconds 9.551 0.166
+2 True Counter({'empty': 8, 'yes': 3, 'open': 1}) direct 0 distinct 24 checks 251 tokens 1482 326 seconds 18.334 0.283
+2 False Counter({'empty': 8, 'yes': 4}) direct 0 distinct 24 checks 278 tokens 1482 326 seconds 18.334 0.343
+5 True Counter({'empty': 5, 'open': 4, 'yes': 3}) direct 0 distinct 58 checks 477 tokens 3705 815 seconds 43.808 0.469
+5 False Counter({'empty': 8, 'yes': 4}) direct 0 distinct 58 checks 786 tokens 3705 815 seconds 43.808 0.979
+10 True Counter({'open': 9, 'yes': 2, 'empty': 1}) direct 0 distinct 109 checks 560 tokens 7410 1630 seconds 86.686 0.608
+10 False Counter({'empty': 8, 'yes': 4}) direct 0 distinct 109 checks 1628 tokens 7410 1630 seconds 86.686 2.01

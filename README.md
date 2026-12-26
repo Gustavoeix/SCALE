@@ -1,3 +1,5 @@
+[SCALE VI · Beyond Intelligence Scaling](VI/README.md) · [MIAT 0.6](VI/theory.md) · [Evidence and transfer](VI/audit.md)
+
 [SCALE V · Local model trial, theory and negative results](V/README.md)
 
 # SCALE IV · Agentless Intelligence Amplification and Algorithmic Proof Information

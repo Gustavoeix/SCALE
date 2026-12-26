@@ -1,0 +1,17 @@
+all subsets passed 19 3 7
+all subsets passed 20 3 7
+all subsets passed 24 4 5
+all subsets passed 34 5 5
+all subsets passed 36 5 5
+model orbit-center 0 empty 14996
+model orbit-center 1 yes 21028
+model orbit-center 2 empty 17636
+model orbit-center 3 yes 30380
+model orbit-center 4 empty 10884
+model orbit-center 5 empty 21092
+model orbit-center 6 empty 37708
+model orbit-center 7 empty 55960
+model orbit-center 8 empty 690912
+model orbit-center 9 empty 262174
+model orbit-center 10 yes 552257
+model orbit-center 11 yes 1228120
