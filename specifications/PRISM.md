@@ -1,6 +1,6 @@
 # HORIZON / PRISM · Mathematical operator library
 
-**Status.** Proposed mathematical interface. No executable API, deployment or assumption about existing PRISM internals. The names below identify mathematical contracts. Physical representation can change without changing the contract.
+**Status.** Mathematical interface with a [finite Python implementation](EXECUTION.md). The host remains responsible for domain recognition and original-witness replay.
 
 ## Common signature
 

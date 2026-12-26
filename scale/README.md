@@ -1,5 +1,7 @@
 # Mathematical operator library
 
+See the [runtime domains](../specifications/EXECUTION.md) before invoking these contracts.
+
 These contracts describe partial operations. The [admission specification](../specifications/PRISM.md) defines shared evidence types and refusal behavior. Identifiers are stable names, independent of theorem numbering.
 
 - [Semantic rendering](operators/README.md) · T1 T2

@@ -19,6 +19,6 @@ A change of presentation illustrates the central idea. Suppose a valid solution 
 |Can gains accumulate?|[Composition](theory/composition/evidence.tex) and [construction](theory/amplification/construction.tex)|
 |What would disprove a claim?|[Limits](theory/fundamental_limits/boundaries.tex), [audit](docs/AUDIT.md) and [archived evidence](experiments/README.md)|
 
-The results are conditional. The archived studies do not establish general amplification of a pretrained model or equivalence to ten independent instances. The [PRISM specification](specifications/PRISM.md) describes proposed contracts for future HORIZON integration.
+The results are conditional. The archived studies do not establish general amplification of a pretrained model or equivalence to ten independent instances. The [PRISM specification](specifications/PRISM.md) defines the evidence boundary. See the [executable subset](specifications/EXECUTION.md) for installation and limits.
 
 See [bibliographic scope](references/README.md), [build instructions](CONTRIBUTING.md), [citation metadata](CITATION.cff) and [release history](CHANGELOG.md). The [license](LICENSE), [documentation terms](LICENSE-DOCS) and [attribution notice](NOTICE) apply.

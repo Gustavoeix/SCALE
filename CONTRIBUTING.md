@@ -12,4 +12,4 @@ From the repository root, enter **papers/MIAT** and run the following with a TeX
 
 The article includes the canonical sources in theory, proofs and papers/technical_notes. Use one shared theorem counter and a unique label per statement. Check references, the global proof register, page numbers and operator cross-references after rebuilding. Commit the PDF and sources together. Exclude build intermediates.
 
-The Python project metadata identifies the distribution. It installs no runtime package. Operator contracts are specifications. Historical scripts remain under experiments with their original assumptions.
+Run `python -B -m unittest discover -s tests` to check the finite operations. See [execution domains](specifications/EXECUTION.md). Historical scripts remain under experiments with their original assumptions.
