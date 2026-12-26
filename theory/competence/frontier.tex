@@ -1,0 +1,21 @@
+\section{Accessible competence}
+Let $a_i(\pi)=\Pr_{\mu_i,\pi}\{\text{checked output in }W(x)\}$, with exhaustion and refusal scoring zero. Write $K_H$ for the coordinatewise downward closure in $[0,1]^d$ of the vectors of affordable complete policies in interface $H$. Let $h_H(p)=\max_\pi p\cdot a(\pi)$ for a prior $p$ on the laws. The family of regions over budgets and task families defines effective intelligence in this frame. A target $t$ is a simultaneous guarantee. Optimizing separately on each task can overstate it.
+
+\begin{theorem}[Separation of competence]\label{sep}
+For $t\in[0,1]^d$ and a finite nonempty menu with all ex ante lotteries affordable, $t\in K_H$ iff $p\cdot t\le h_H(p)$ for every prior. For a finite assisted menu $D$ of vectors and a reference menu $A$,
+\[
+ \max_p(h_D(p)-h_A(p))=
+ \max_{v\in D}\min_{z\in\mathrm{conv}(A)}\max_i(v_i-z_i).
+\]
+\end{theorem}
+\begin{proof}
+The best worst-coordinate surplus is $\max_z\min_p p\cdot(z-t)$ over the policy hull. Finite minimax gives $\min_p(h_H(p)-p\cdot t)$. For the second formula exchange the two maxima over $p,v$, then apply finite minimax to $\max_p\min_z p\cdot(v-z)$ for fixed $v$. For fixed $z$, maximizing over the prior selects the largest coordinate.
+\end{proof}
+
+Without mixing, $(1,0)$ and $(0,1)$ pass every support test for $(1/2,1/2)$ although neither attains it. In contrast, mixing under an expected work limit may import policies exceeding a hard cap. A procedure costing two and succeeding surely, mixed equally with free refusal, has expected cost one. It cannot run at a hard cap of one.
+
+\paragraph{Attribution.}
+Include model-only, external-only and conventional policies, plus every permitted conditional choice between them, in the reference. A mixture chosen before seeing the statement does not automatically include a problem-dependent router. An assisted policy outside this region establishes a joint advantage relative to these permissions. If every such policy has an equally affordable baseline simulation with identical outcome law, taking suprema precludes a gain.
+
+\paragraph{Efficiency.}
+At utility $v$, retain all feasible cost vectors. Smaller time and larger memory can be incomparable. For a scalar monotone frontier $V(b)$, the inverse $\inf\{b:V(b)\ge v\}$ is an attainable minimum only if the feasible ray includes its endpoint. Success precisely for $b>1$ demonstrates the distinction.

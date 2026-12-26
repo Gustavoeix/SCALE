@@ -1,0 +1,27 @@
+\section{What a representation preserves}
+Representational complexity is the least message length under a fixed decoding and error contract. Inferential complexity is the least work of a uniform solver meeting a fixed outcome requirement, with a Pareto set for vector costs. A compressed certificate may be expensive to discover. This is why a program length plus log runtime, as in time-bounded proof information \cite{krajicek}, cannot be added across calls as if it were work.
+
+\begin{lemma}[Observable fibers]\label{fibers}
+For a chosen observation $S$ and free final decoding, the greatest success probability is
+\[
+ \sum_s\max_w\Pr(S=s,\ w\in W(X)).
+\]
+For binary truth $Y$, let $\eta(S)=\Pr(Y=1\mid S)$. Compression to $Z=f(S)$ preserves optimal binary accuracy exactly when no positive-mass fiber of $Z$ mixes posteriors strictly above and below one half.
+\end{lemma}
+\begin{proof}
+At each observation a randomized decoder takes a convex combination of witness masses. Concentrating on a maximizer attains the bound. In the binary case the optimum is $A^*(S)=1/2+\E|\eta(S)-1/2|$. Conditional expectation gives the posterior at $Z$. Equality in the absolute-value triangle inequality fails exactly when positive and negative deviations coexist in one fiber.
+\end{proof}
+
+If $D(S)=A^*(S)-A(S)$ is a particular controller's deficit, compression improves its accuracy exactly when
+\[
+ D(S)-D(Z)> A^*(S)-A^*(Z).
+\]
+This identity locates the required improvement in access. It gives no algorithm for obtaining it. A cheap sufficient statistic must also have an affordable decoder. When an output of length $l$ must be written explicitly, $l$ symbol writes remain unavoidable.
+
+\begin{theorem}[A calibrated loss of resolution]\label{hinge}
+Let the binary posterior $P$ be uniform on $[0,1]$. An encoder produces at most $K$ symbols from the observations without additional label access. Put $Q=\E[P\mid Z]$. For the choice between zero and $Y-t$ with $Y\in\{0,1\}$, the minimum worst loss over $0\le t\le1$ is $1/(8K^2)$.
+\end{theorem}
+\begin{proof}
+The loss $g(t)=\E[(P-t)_+-(Q-t)_+]$ is nonnegative by Jensen. Between consecutive atoms of $Q$ its second derivative is one. On a gap of length $h$ the endpoint average exceeds the midpoint by $h^2/8$. If $\sup g=\delta$, each interior gap is at most $\sqrt{8\delta}$. On the two exterior gaps equality of means gives $t^2/2$ and $(1-t)^2/2$, so each has at most half this length bound. Summation gives $1\le K\sqrt{8\delta}$. Equal intervals with conditional means attain equality, since only the interval containing the threshold contributes and the loss there is half the squared distance to the closer endpoint.
+\end{proof}
+A single known threshold needs only two cells. The task family determines the geometry of compression.

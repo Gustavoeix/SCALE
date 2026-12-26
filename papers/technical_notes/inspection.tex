@@ -1,0 +1,11 @@
+\begin{theorem}[Price of adaptive inspection]\label{inspect}
+In the same two-list setting change the objective to expected work until success. Let $k$ independent fair signs determine first-list probability by the fraction positive. Each previously unread sign costs $d$ to inspect. Sign inspection interleaved with checks strictly improves optimal blind work iff $d<cn/(2k)$.
+\end{theorem}
+\begin{proof}
+After reading signs with sum $s$, before incorporating misses, put $p=(1+s/k)/2$. With $a,b$ untested positions the surviving mass is $w=(pa+(1-p)b)/n$. Multiply future conditional costs by $w$. The optimal cost without further signs is
+\[
+ F_0=\frac cn\left[p\,a(a+1)/2+(1-p)b(b+1)/2+ab\min(p,1-p)\right].
+\]
+Indeed adjacent exchange puts the more probable locations first. A check adds $cw$ and deletes a position in this unnormalized recurrence. A sign adds $dw$ and averages the two child costs with equal weights, because conditional sign probabilities are child masses divided by $2w$. Zero mass costs zero. With no further signs the saving before price is $F_0$ minus the average at $s\pm1$, equal to $cab\,\1_{\{s=0\}}/(2kn)$ by the second difference of $|s|$. At a tie division by $w$ gives $cab/[k(a+b)]\le cn/(2k)$. At or above this price backward induction on remaining signs and positions therefore leaves $F_0$ optimal. Below it one sign at the initial tie strictly helps.
+\end{proof}
+A model charged the same price per sign as an unrestricted controller capable of the same readout cannot claim an exclusive gain from reading the inventory.

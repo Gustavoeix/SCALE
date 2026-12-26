@@ -1,0 +1,25 @@
+\section{Amplifying the ability to construct}
+Let $L$ be a checked library. For a fixed downstream budget and prior, grade each affordable published artifact by its best subsequent verified utility $U\in[0,1]$. This is an analysis variable. Constructors cannot inspect its value unless computation of the grade is paid for. An answer serves one query, a lemma changes available premises, an operator changes transitions and a constructor changes which transitions can be built. Charge synthesis, testing, storage and rollback against their respective horizons.
+
+\begin{proposition}[Construction profile]\label{construct}
+For a finite menu of affordable constructors with random grades $U_j$, put $H(t)=\max_j\Pr(U_j\ge t)$. Then $\max_j\E U_j\le\int_0^1 H(t)\,dt$, with equality iff one constructor attains the envelope almost everywhere.
+\end{proposition}
+\begin{proof}
+Integrate the indicator of $0<t\le U_j$, take expectations and use nonnegativity of the difference from the envelope. A maximizing constructor exists by finiteness. Its integral gap vanishes exactly under the stated condition.
+\end{proof}
+A sure grade of $1/2$ and a fair lottery over zero and one have best mean $1/2$ and envelope area $3/4$. Switching after learning the desired threshold changes the problem. For higher-order comparison freeze the artifact language, grader and downstream menu. An expanded attainable distribution of grades at the same construction cost locates the change upstream.
+
+\paragraph{Complementarity and saturation.}
+Suppose a verifier demands both independently typed fields. The only allowed producers each supply one, with sufficient budget for both and their join. Starting empty, the two individual gains are zero and their joint gain is one. Duplicating a sufficient producer gives negative interaction. On disjoint unchanged task subsets gains add by total probability. Sequential conditional survival factors multiply by the chain rule only when later factors refer to surviving histories. Free affordable rollback makes frontiers nested. For each prior the increasing bounded values converge and the sum of successive increments is at most one. Increments need not decrease, as the two-field example shows. Mandatory lookup can instead consume the last verification step.
+
+\begin{proposition}[Cost of a reusable product]\label{maintenance}
+For an associative ordered product of $d$ leaves in a retained binary tree, let one leaf change with probabilities $p_i>0$. Each changed ancestor costs $r$ to rebuild and common handling costs $a$. The optimal expected cost is $a+rD(1,d)$ where $D(i,i)=0$ and
+\[
+ D(i,j)=\sum_{h=i}^jp_h+\min_{i\le k<j}\{D(i,k)+D(k+1,j)\}.
+\]
+It is at least $a+r\sum p_i\log_2(1/p_i)$ for $r\ge0$.
+\end{proposition}
+\begin{proof}
+A root split adds one ancestor to every enclosed leaf and leaves two independent subproblems. Induction gives the recurrence. For depths $h_i$ the full tree partitions unit mass by halves, so $\sum 2^{-h_i}=1$. Nonnegativity of divergence from this law yields the lower bound.
+\end{proof}
+The interval table takes cubic time and quadratic storage. Savings must repay design and revalidation. The mean assumes the stated edit law and gives no guarantee for the deepest edit.

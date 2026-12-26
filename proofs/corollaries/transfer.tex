@@ -1,0 +1,31 @@
+\section{From local evidence to shared certificates}
+\begin{lemma}[Inductive row spaces]\label{rows}
+Consider constant vectors, linear unary maps and bilinear binary constructors in finite dimension. Seek a subspace containing constants, closed under constructors and annihilated by goal rows. Start with the goal span and close under unary pullback and binary pullback fixing either argument to a reachable sibling. Every resulting row annihilates every feasible subspace. If the final kernel contains constants and each binary goal in a basis of the final row space has residual matrix $M$ satisfying $J^\top M J=0$ for a kernel basis matrix $J$, that kernel is the largest feasible space. Here each residual is the row applied to one binary constructor.
+\end{lemma}
+\begin{proof}
+All reachable siblings belong to any feasible space by induction. Pullbacks therefore preserve annihilation. Unary closure makes the kernel unary stable. The matrix test is exactly vanishing on every pair of kernel vectors by bilinearity. Thus the kernel is feasible and contains every competitor. Reachable siblings can be spanned by repeatedly adding independent constructor images of basis elements, since linearity in each input extends the test to their span. Both span constructions terminate by finite dimension.
+\end{proof}
+Testing only equal children misses nonzero alternating forms. Failure of the sufficient test on unreachable pairs does not refute a goal.
+
+\begin{corollary}[Transfer through a nuisance space]\label{lift}
+Let $L$ be linear and $L|_N$ bijective onto the measurement space with inverse $J$. Then $g+J(y-Lg)$ is the unique representative of $g+N$ measuring $y$. A property constant on cosets transfers to the representative.
+\end{corollary}
+\begin{proof}
+Apply $L$ and use $LJ=I$. Two such representatives differ by an element of $N\cap\ker L=\{0\}$. Coset invariance gives the last assertion.
+\end{proof}
+
+\begin{proposition}[Compatibility of local evidence]\label{paths}
+On a finite directed graph impose $\phi(v)-\phi(u)\le c_{uv}$ on each arc. A common certificate with demands $\phi(t)-\phi(s)=d(s,t)$ for finite shortest distances exists iff adding arcs $t\to s$ of cost $-d(s,t)$ leaves no negative cycle.
+\end{proposition}
+\begin{proof}
+Telescoping gives the forward distance inequality and every cycle must have nonnegative cost. Reverse arcs impose the other direction. In the absence of a negative cycle shortest distances from an added zero-cost source to all vertices exist and satisfy every arc inequality by path extension.
+\end{proof}
+Two vertices with opposite unit arcs cannot be tight in both directions. Each demand is individually feasible.
+
+\begin{lemma}[Signed consistency]\label{sign}
+Under the balance criterion of Harary \cite{harary}, for a nonempty undirected graph with edge signs, vertex signs realizing their endpoint products exist iff every cycle has positive product. With one vertex fixed there are $2^{c-1}$ solutions for $c$ connected components when consistent.
+\end{lemma}
+\begin{proof}
+Cycle products cancel each vertex twice. Conversely propagate from each forest root by path products. Every remaining edge closes a cycle and hence agrees. Each unconstrained root has two independent choices.
+\end{proof}
+A different transfer uses a forbidden monochromatic clique. An injective map of its vertices preserving the required edge colors in a target partial coloring excludes every extension, since all those edges persist. Identification of two vertices breaks this argument. Checking those pairs costs quadratic work in the template size before encoding the exclusion.

@@ -1,0 +1,32 @@
+\section{Structure before search}
+\begin{corollary}[Nonuniform resolution]\label{density}
+Under Theorem~\ref{hinge} with continuous strictly positive posterior density $f$ on the unit interval, optimal loss $\delta_K$ satisfies
+$K^2\delta_K\to(\int_0^1\sqrt f)^2/8$.
+\end{corollary}
+\begin{proof}
+Divide into cells of equal $\sqrt f$ integral, with conditional means. Within a cell the loss increases to its mean and then decreases (differentiate the hinge integrals). At the mean the left and right first moments agree, so the smaller side length bounds loss by $\max f$ times squared cell width over eight. The mesh tends to zero by positivity, hence maximum to minimum density ratios tend uniformly to one. This gives the upper bound. For encoders approaching the infimum within $o(K^{-2})$, the gap proof of Theorem~\ref{hinge} with curvature bounded below by the local minimum density forces mesh $O(1/K)$. Thus each gap contributes at most $(1+o(1))\sqrt{8\delta}$ in $\sqrt f$ integral for actual loss $\delta$, half that at each end. Sum and pass to the limit.
+\end{proof}
+
+\begin{theorem}[Dimension and exposed curvature]\label{dimension}
+On the unit $d$-cube let the law have density bounded by $F$. For convex payoffs with a common Euclidean Lipschitz bound $L$ including squared norm, the minimum worst Jensen gap (payoff at the observation minus payoff at the posterior mean, in expectation) under $K$ messages and conditional-mean reconstruction is $\Theta(K^{-2/d})$ for fixed $d,F,L$.
+\end{theorem}
+\begin{proof}
+For any $K$ centers, radius $r=(2FKv_d)^{-1/d}$ balls cover at most half the mass, with $v_d$ unit ball volume. Squared norm has gap equal to mean squared error, at least $r^2/2$. For the upper bound grid each axis into $m=\lfloor K^{1/d}\rfloor$ intervals. On each box subtract a supporting plane at its center. The residual is nonnegative so the weighted gap is at most $F$ times the uniform integrated residual. Affine parts cancel under uniform midpoint quadrature. For a convex one-dimensional slice on an interval of width $h$, a midpoint supporting line has integrated residual bounded by $h^2/8$ times the difference between the endpoint interior slopes, by integrating the two linear upper bounds from the midpoint. Slope differences sum to at most $2L$. Replace uniform coordinates by midpoints one at a time to obtain total gap at most $FdL/(4m^2)$.
+\end{proof}
+Affine tasks alone give zero. The exponent requires richness of the payoff family as well as a distributional premise.
+
+\begin{lemma}[Shared uncertainty envelope]\label{tent}
+A minimum of finitely many affine functions on $[0,1]$ is observed through values and one active line at ordered sites including endpoints. Assume arbitrary real lines can be added and ties allow the observed replies. With $H$ the minimum seen line and $C$ the interpolant, $H-C$ is the simultaneous sharp regret of returning the best observed line. For $k$ equal gaps and endpoint slope drop $W$, integrated regret is at most $W/(8k^2)$.
+\end{lemma}
+\begin{proof}
+Concavity gives the lower interpolant and feasibility gives the upper envelope. Extend every secant globally. Decreasing slopes imply these extensions dominate the interpolant elsewhere, so adding all realizes $C$ while preserving observations. On a gap of width $h$ and secant slope $m$, the endpoint lines bound regret by the tent with rises $u=s_l-m$, $v=m-s_r$ from opposite ends. Area is $h^2uv/[2(u+v)]\le h^2(u+v)/8$, zero for a flat tent. Slope drops telescope.
+\end{proof}
+Bisecting only tents taller than $\epsilon$ opens at most $\min(2^j,W/(4\epsilon 2^j))$ intervals at level $j$, since height is at most $2^{-j}(u+v)/4$. Summing the two geometric tails gives $O(1+\sqrt{W/\epsilon})$ calls including endpoints.
+
+\begin{theorem}[Identification on a growing domain]\label{rank}
+Let labels be linear evaluations of an unrestricted unknown vector in a finite-dimensional vector space over a field. Starting from known labeled rows of rank $r$, public rules monotonically expose more rows from known labeled facts. Assume finite effective exhaustion, a unique least full labeled closure, and that a row once exposed remains required. For exact full recovery with unit queries only on exposed rows, optimal deterministic query count on each run is final rank minus $r$.
+\end{theorem}
+\begin{proof}
+Saturate by rule applications and linear combinations on exposed rows. When blocked query any exposed row outside the span and continue. Only queries increase known rank, each by one. At termination every required row is present by least closure. Conversely, suppose a correct terminating transcript misses a required row outside its queried and initial span. Take the first such row in a legal derivation of the closure. A vector annihilating the span but changing that row exists by basis extension. Adding it preserves all replies and earlier derivation labels. The changed row is still required, yet the same transcript cannot report both labels. This proves necessity.
+\end{proof}
+A restricted parameter promise can force a label without span membership. A request for one consequence can stop before full identification.

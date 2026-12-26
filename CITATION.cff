@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the monograph and identify the result number used."
+authors:
+  - name: "SCALE Project"
+title: "Mathematical Intelligence Amplification Theory"
+version: "1.0"
+type: report
+repository-code: "https://github.com/Gustavoeix/SCALE"
+url: "https://github.com/Gustavoeix/SCALE/blob/main/papers/MIAT/MIAT.pdf"
+license: Apache-2.0

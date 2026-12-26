@@ -1,0 +1,27 @@
+\section{Changing the model's distribution}
+Fix an aligned finite output tree (pad stopped strings), verifier event $A$, original law $P$ and rendered law $Q$. Semantic equivalence means that reordering a declaration leaves the referenced objects and verifier unchanged. Write $V_P(h)=P(A\mid h)$ on common positive support.
+\begin{lemma}[Two forms of steering]\label{steer}
+For a nonempty public necessary condition $A\subseteq L$,
+\[
+ Q(A)-P(A)=\sum_{h\ {\rm internal}}Q(h)\sum_z(Q_h(z)-P_h(z))V_P(hz),
+ \qquad Q(A)\ge P(A)\min_{y\in L}\prod_{hz\preceq y}\frac{Q_h(z)}{P_h(z)} .
+\]
+\end{lemma}
+\begin{proof}
+Telescope the expected changes of $V_P$ along a $Q$ path, using $V_P(h)=\sum_zP_h(z)V_P(hz)$. For the second claim multiply the conditional ratios and sum over $A$. A singleton minimizing the product gives equality among possible nonempty subsets.
+\end{proof}
+The first expression explains the gain but can require solving every continuation. The second can sometimes be bounded without knowing any solution.
+
+\begin{theorem}[A solution-free swap criterion]\label{swap}
+Suppose every accepted word uses each of $m$ labels exactly $k>0$ times. At each prefix the next-label weights are $b_j(h)g_{\pi(j)}$ for positive slot factors $g$, with context weights invariant across layouts and independently bounded by $0<L_j\le b_j(h)\le U_j$. All permutations are legal. Write $g_i$ for the original factor of label $i$. For a nonempty event, a fixed permutation improves success strictly for every admissible kernel iff there is a pair $g_i>g_j$ with $L_i>U_j$. In that case swapping the pair suffices.
+\end{theorem}
+\begin{proof}
+The numerator factors cancel over each balanced word. The remaining product is of original divided by new normalizers. The swap decreases every normalizer by at least $(g_i-g_j)(L_i-U_j)>0$. Conversely, absent such a pair, set $b_j=\max(\{L_j\}\cup\{L_i:g_i>g_j\})$ at every prefix. These values respect the intervals and are nondecreasing as slot weight decreases. Opposite sorting minimizes the original dot product, since swapping any equally ordered pair weakly decreases it and finitely many sorting swaps suffice. No rearrangement improves any accepted likelihood for this kernel.
+\end{proof}
+For a target normalizer ratio $s$, minimize each $b_j(g_j-sg_{\pi(j)})$ at an interval endpoint. Maximizing the sum over permutations is linear assignment. Nonnegative optimum certifies factor $s^{km}$ by Lemma~\ref{steer}. A contextual logit perturbation of range at most $\delta$ per step in the new layout costs at most $e^{km\delta}$ in this factor, since the normalizer multiplier is a weighted average of exponentiated perturbations. Charge lost horizon separately.
+
+\paragraph{A different invariant.}
+Assume first-step weights are layout-independent label factors times geometric slot factors $r^j$, $r>1$. If the provably dead first tokens occupy exactly a suffix, move that suffix of size $d$ to the front. Each live numerator then gains $r^d$, each dead one gains $r^{d-m}$. With both masses positive the normalizer gains strictly less than $r^d$. With unchanged conditional suffix laws every live success therefore gains. A change in suffix laws can reverse this conclusion.
+
+\paragraph{Transformer interface.}
+Attention computes weighted averages of values \cite{attention}. A residual stream with separate projections for a layout-invariant context and a position contribution can realize logits $\log b_j(h)+\log g_{\pi(j)}$. This requires that later mixing and normalization preserve the decomposition up to a common shift. Positional encodings alone imply no such property. An opaque endpoint without a response bound admits semantic equivalence but no quantitative certificate here.

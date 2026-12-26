@@ -1,0 +1,34 @@
+\section{Exact rates under hard work limits}\label{rates}
+The arguments use type counting \cite{ct} and a positive-part approachability potential \cite{approach}.
+\begin{proof}[Proof of Theorem~\ref{prices}, supplied guide]
+Write $a(\lambda)$ for the maximin mass. By finite minimax there is a law on worlds under which every single instruction has discounted coverage at most $a$. Under its product law any word within budget covers at most $e^{\lambda nb}a^n$. The union bound proves the converse.
+
+For the reverse bound fix an empirical world law $p$ and minimize mutual information $I_p(X;J)$ over channels $D(j|x)$ supported on legal pairs with mean cost at most $b'<b$ strictly above threshold. This optimum equals
+\[
+ \sup_{\lambda\ge0}\left[\min_q \sum_x-p_x\log\sum_{j\in S_x}q_j e^{-\lambda c_j}-\lambda b'\right].
+\]
+Indeed mutual information equals $\min_q\sum_x p_x D_{\rm KL}(D_x\Vert q)$ by splitting off the divergence of the output marginal from $q$. It is convex in the channel by joint convexity. The minimum as a function of the budget is finite convex and nonincreasing in the interior. A supporting slope $-\lambda$ therefore makes the constrained value equal to the unconstrained minimum of information plus $\lambda$ times excess cost (the supporting line gives one inequality and a feasible optimizer the other). Minimizing each row divergence plus price gives the displayed expression by normalizing the discounted masses and dropping a nonnegative divergence. Choosing a maximin $q$ bounds this value by the stated supremum at $b'$.
+
+Round each nonempty row to counts with its prescribed row total, keeping zeros. Joint mass changes by $O(1/n)$ in total on fixed alphabets, so continuity of entropy changes information by $o(1)$ uniformly and slack absorbs the cost. Draw one word uniformly from the resulting output type. For each fixed input of type $p$ the fraction with these joint counts is the product of row multinomial counts divided by the output multinomial count. By Stirling's formula it is at least $e^{-nI-O(\log n)}$, where $I$ uses the rounded law. Taking $(1+n\log |X|)$ divided by this lower bound, rounded up, independent draws leaves expected uncovered count below one. Union the resulting codebooks over at most $(n+1)^{|X|}$ types. Finally let $b'\uparrow b$. The supremum is convex and finite above threshold since uniform $q$ bounds it by $\log |J|$, hence continuous there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{prices}, endogenous guide]
+Let $Z$ denote the minimum exponential sum at a fixed price. Each policy tree has exponential sum at least $Z^n$ by induction. The suffix depends only on delivered indices, so fiber maxima add on Cartesian inputs and each suffix contributes at least $Z^{n-1}$. The sum is at most $K_n e^{\lambda nb}$ for a minimizing tree. Below the stated threshold an adversary can force the worst output at every step. The supplied threshold follows by repetition of a most expensive world.
+
+Choose $c<b$ above threshold and let $r$ be the claimed rate expression at $c$. For nonnegative weights $u,v$ summing to one choose a procedure and a positive auxiliary law $q$ on its range satisfying for every output
+\[
+ u(w_P(y)-c)+v(-\log q_y-r)\le0.
+\]
+For $v>0$ minimize at $\lambda=u/v$ and normalize the exponential weights. For $v=0$ minimize worst work. With $c,r$ increased by $\epsilon>0$ the inequalities become strict. Continuity and compactness give a finite list covering all weights.
+
+Start cumulative deviations $D$ at zero. Use weights proportional to $D_+$ (arbitrary at zero) and add the corresponding two deviations with slack as vector $z$. Since
+$\|(D+z)_+\|^2\le\|D_+\|^2+2D_+\cdot z+\|z\|^2$,
+each deviation after $n$ steps is at most $L\sqrt n$ for the finite maximum increment norm $L$. If $c+\epsilon<b$ this meets the cap eventually. Each path has auxiliary probability at least $\exp[-n(r+\epsilon)-L\sqrt n]$, giving the range bound by summation. Send slack to zero and $c$ to $b$ using finite convexity as before. A supplied encoder can imitate any delivered mapping at weakly lower cost, giving the comparison.
+\end{proof}
+
+\begin{corollary}[Joint acquisition]\label{joint}
+For arbitrary nonempty finite menus at each block length $k$, closed under adaptive reset concatenation as above, replace $\log Z$ by $\inf_k k^{-1}\log Z_k$, using block totals. The formula holds above the infimum of block thresholds per input.
+\end{corollary}
+\begin{proof}
+The converse holds at each length. Reset products make both log sums and minimum worst costs subadditive. Division by length gives convergence to the infimum by splitting into fixed blocks and a bounded remainder. On each compact price interval convergence of the normalized log sums is uniform. Indeed each point has a fixed block within any prescribed tolerance, and the same upper estimate holds nearby by continuity of that block and continuity of the infimum in the interior. For clarity, continuity here follows from the following bound. At zero the infimum is right continuous by monotonicity and any approximating block. Away from zero a near minimizer at price $\lambda$ has normalized maximum work at most its normalized log sum divided by $\lambda$, uniformly bounded on compact interior intervals by the one-step repeated menu. Thus its normalized log sum has bounded slope there. A finite neighborhood cover and bounded remainders give uniformity. For a slightly smaller budget still above threshold, repetition of a feasible cheaper block bounds the objective for all large lengths by a constant minus a positive multiple of price. Hence maximization reduces to a compact interval. Apply the one-menu construction to a sufficiently large fixed block, fill the remainder with one-step procedures and let the smaller budget increase to the target. Continuity follows from finite convexity above threshold.
+\end{proof}

@@ -1,0 +1,16 @@
+\section{The comparison frame}
+An instruction can make a solver appear stronger because it contains the missing answer, because it makes a known operation cheaper, or because it changes which operation the solver chooses. These explanations predict different outcomes when a component is removed. We distinguish them by fixing the experiment in the decision-theoretic sense of Blackwell \cite{blackwell} and adding explicit limits on computation.
+
+Write $\mathfrak F=(X,\mathcal D,\mathcal O,M,W,\mathcal H,B,L_0)$. A world $x\in X$ determines the statement and any latent facts. The laws $\mathcal D=(\mu_i)_{i=1}^d$ specify the questions of interest. The channels $\mathcal O$ specify what can be observed. The stochastic model kernel $M$ includes fixed parameters and a decoding interface. The set $W(x)$ contains the acceptable witnesses. The controller class $\mathcal H$ uses initial library $L_0$ and budget vector $B$. We use finite menus and horizons unless a limit or continuous prior is specified.
+
+\paragraph{A1. Semantic identity.}
+Fix the acceptance relation before choosing a policy. An equivalent representation preserves that relation through declared translations. Returning a witness requires a sound check in the original semantics. A forecast is a different output.
+\paragraph{A2. Causal access.}
+A uniform program is chosen before the realized input. Decisions depend only on the accessible history, library and permitted randomness. Initial code and advice are declared. Feedback from a checker is an observation. No hidden label may enter through a selector.
+\paragraph{A3. Realizable composition.}
+An operator is a typed partial transition kernel with obligations, resource use and failure states. A trajectory is a legal sequence of such transitions. Composition conditions on the actual intermediate state. A controller must implement branching, retention and recovery. An optimal choice specified separately for each hidden world is inadmissible.
+\paragraph{A4. Resource accounting.}
+Charge every executed event, including failed attempts, preparation, retrieval, verification and output. A retained immutable event may be charged once. Work adds, storage is peak live occupancy and latency follows the declared schedule. Hard caps bind each path. Expected cost is a separate criterion. Pay once for setup only over a declared reuse horizon.
+
+\paragraph{Consistency and interpretation.}
+Take two equiprobable worlds, each with its own correct bit. A frozen fair model proposes a bit. Publication costs one and an optional revealing observation costs one. With cap one, guessing attains one half. With cap two, observing and publishing attains one. All four commitments hold in this finite probability space. The improvement here buys evidence. It says nothing about structural amplification. This witness establishes relative consistency, without asserting independence of the axioms.

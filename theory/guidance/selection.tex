@@ -1,0 +1,17 @@
+\section{Who discovers the instruction?}
+Consider a finite alphabet of worlds $X$ and a finite menu of instructions $j$ with charges $c_j\ge0$. In each world an explicitly specified nonempty set $S_x$ works. For $n$ arbitrary worlds let $K_n(b)$ be the minimum number of distinct delivered instruction strings needed for exact coverage with total work at most $nb$ on every input. Rate is $\lim n^{-1}\log K_n(b)$ in nats. It measures range, excluding private observations. Physical encoding and transmission require separate prices.
+
+A supplied guide knows the world and pays only the instruction costs. An endogenous guide uses a finite nonempty menu of deterministic one-input procedures $P$ that always deliver a valid instruction using legal observations. Let $Y_P$ denote the range and $w_P(y)$ the maximum total cost on the fiber delivering $y$, including acquisition and application. Only earlier delivered indices persist. Switching is free in this abstract menu.
+
+\begin{theorem}[Two prices of exact guidance]\label{prices}
+Above the respective feasibility thresholds $\max_x\min_{j\in S_x}c_j$ and $\min_P\max_y w_P(y)$, the rates are
+\begin{align*}
+R_s(b)&=\sup_{\lambda\ge0}\left[-\log\max_{q\in\Delta(J)}\min_x
+\sum_{j\in S_x}q_j e^{-\lambda c_j}-\lambda b\right],\\
+R_e(b)&=\sup_{\lambda\ge0}\left[\log\min_P\sum_{y\in Y_P}e^{\lambda w_P(y)}-\lambda b\right].
+\end{align*}
+Here $J$ is the instruction menu. If $w_P(y)\ge c_y$ then $R_s\le R_e$ wherever both formulas apply.
+\end{theorem}
+Appendix~\ref{rates} proves both formulas. The first optimization buys coverage. The second buys a realizable partition. For instance take three worlds and three instructions, each forbidden only in its namesake world, all free. Uniform $q$ maximizes the smallest allowed mass at $2/3$ by averaging. Every exact procedure needs at least two outputs. With free observation and all exact maps available the two rates are $\log(3/2)$ and $\log 2$. Even knowing each current world does not provide the ability to encode a future block jointly.
+
+For a finite observation tree with strict refinements, compute the menu by retaining cost vectors on each cell. A terminal common legal instruction has its execution charge in that coordinate and $-\infty$ elsewhere. Combine test children by coordinatewise maxima plus test price. Discard dominated vectors with the same support. Induction on cell size proves completeness because every legal first action is either terminal or one of those tests. Cells must encode all future permissions. The number of subsets alone can reach $2^{|X|}$.

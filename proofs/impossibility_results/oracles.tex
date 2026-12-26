@@ -1,0 +1,8 @@
+\section{Identification versus expected gain}
+\begin{theorem}[A hidden prefix]\label{hidden}
+A frozen source generates $d$ fair bits and a final bit whose value one is accepted. The original last bit is fair. Two equivalent renderings have opposite biases $\pm\alpha$, $0<\alpha<1/2$, at a single unknown depth-$d$ prefix and zero bias elsewhere. A probe reads one exact conditional law before choosing a rendering. For $N=2^d$, with $q$ probes and unchanged generation horizon, the optimal worst-world expected uplift is $\alpha\min(q,N)/N^2$. Sure identification requires $N$ probes.
+\end{theorem}
+\begin{proof}
+Give the exceptional prefix a uniform location and the sign a fair orientation. With coins fixed the fair transcript visits at most $q$ relevant locations. A miss leaves a symmetric sign, hence zero average gain. A hit gives at most $\alpha/N$. Averaging bounds the worst world. Probe a uniform subset of size $\min(q,N)$ and retain the original on a miss to attain the bound in every world. With fewer than $N$ probes the unvisited location permits opposite signs with the same transcript. No deterministic choice works for both, and a finite set of worlds permits intersection of probability-one correctness events for randomized selectors. Exhaustion suffices.
+\end{proof}
+Thus even one probe gives positive expected improvement under the promise. The cost of certainty cannot be used as a lower bound for all positive improvements.

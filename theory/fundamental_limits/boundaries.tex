@@ -1,0 +1,15 @@
+\section{What the comparison can establish}
+\begin{theorem}[A terminal certificate]\label{terminal}
+Under the finite comparison frame, assume every assisted stage is causally realizable and fits all caps jointly. Suppose its terminal lower vector is $v$ and every control has prior-weighted success at most $u$ for the same prior $p$. If $p\cdot v>u$, the assisted region extends beyond the control region. With exact vectors, all priors available and affordable mixing, some such certificate exists for every strict outward extension.
+\end{theorem}
+\begin{proof}
+Every control mixture and every vector below it obeys the upper inequality. For necessity apply Theorem~\ref{sep} to a point outside the control region and use an attaining assisted policy at the separating prior.
+\end{proof}
+
+The result provides a decision rule for evidence. Producing the control bound can be harder than finding a witness. A comparison against one baseline cannot rule out another affordable solver. Granting an unrestricted controller the assisted algorithm at the same price removes the separation by simulation.
+
+\paragraph{Multiplicity.}
+For $N$ conditionally independent trials with per-world probability $p_x$, a perfect affordable selector has success $1-(1-p_x)^N$ given $x$. Average only after conditioning. A single checked shared derivation that succeeds wherever their union can succeed, within the same cap including construction and decoding, suffices to dominate them. Conversely, if a unique hit is uniform among $m$ positions and only equality checks are legal, $q\le m$ checks attain at most $q/m$ by the all-miss argument. Repeated independent probes with replacement attain $1-(1-1/m)^N$. Matching that value requires at least $\lceil m(1-(1-1/m)^N)\rceil$ checks. This obstruction is about the information channel.
+
+\paragraph{Conclusion.}
+A useful representation preserves a relevant distinction, a realizable selector finds it, and the remaining resources suffice to verify the result. Each clause can fail separately. The separation argument unifies the comparison, while the constructive results remain conditional on specific mathematical structures.

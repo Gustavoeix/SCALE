@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[margin=28mm,top=29mm,bottom=28mm,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{132D40}
+\definecolor{sea}{HTML}{00665F}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Mathematical Intelligence Amplification Theory},pdfauthor={SCALE Project}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} SCALE\quad / \quad MIAT 1.0}
+\fancyhead[R]{\small\itshape\color{ink}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\src}[1]{\input{../../#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\1}{\mathbf 1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\bfseries\color{sea} SCALE \hfill RESEARCH MONOGRAPH \quad / \quad 1.0}\par
+{\color{sea}\hrule height 1pt}\vspace{15mm}
+{\fontsize{30}{34}\selectfont\sffamily\bfseries\color{ink}Mathematical Intelligence\\Amplification Theory\par}
+\vspace{4mm}
+{\Large\itshape Competence under fixed model parameters\par}
+\vspace{8mm}
+{\sffamily SCALE Project\quad $\cdot$\quad MIAT 1.0}\par
+\vspace{9mm}
+\textbf{Abstract.}
+When does an external operation enable a fixed model to solve a mathematical problem that was previously out of reach? We define attainable competence by the verified outcomes of resource-bounded policies. Our central criterion compares a lower guarantee for a complete assisted policy against a support bound for its competitors. We derive two distinct prices of guidance, depending on who must discover the instruction. A public invariant can certify a favorable change of presentation without a known solution. A binary conjecture requires a different argument because its two possible answers exhaust the output alphabet. We connect early prediction to verified success through a finite search problem and obtain an exact threshold for advice of uncertain reliability. Examples show why a better forecast, a shorter proof and a smaller representation can each fail to expand competence. The conclusions concern specified interfaces and task families.
+\vfill
+{\color{sea}\hrule}\vspace{2mm}
+{\small\textbf{Scope.} This paper gives conditional mathematical results. No claim of general amplification in a pretrained model, or equivalence to an ensemble, follows from the examples.\par}
+\newpage
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Guide to the argument}
+A single question runs through the paper. Which operations can turn accessible evidence into a checked mathematical witness before a budget expires? Sections 1--3 specify the comparison. Sections 4--6 give ways to use structure before a proof is known. Sections 7--9 connect those interventions to a terminal guarantee. The appendices supply the rate proofs, structural constructions and limits. Theorems, lemmas, propositions and corollaries share one counter.
+\clearpage
+\src{theory/foundations/frame}
+\src{theory/competence/frontier}
+\src{theory/compression/representation}
+\src{theory/guidance/selection}
+\src{theory/transformations/rendering}
+\src{theory/elimination/forecast}
+\src{theory/composition/evidence}
+\src{theory/amplification/construction}
+\src{theory/fundamental_limits/boundaries}
+\clearpage\appendix
+\src{proofs/theorems/prices}
+\src{proofs/lemmas/structure}
+\src{proofs/corollaries/transfer}
+\src{proofs/impossibility_results/oracles}
+\clearpage\phantomsection\addcontentsline{toc}{section}{References}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

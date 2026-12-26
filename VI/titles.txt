@@ -1,8 +1,0 @@
-<title>[1810.08575] Supervising strong learners by amplifying weak experts
-<title>[2211.10435] PAL: Program-aided Language Models
-<title>[2111.12077] Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields
-<title>[2408.03314] Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters
-<title>[2305.20050] Let&#39;s Verify Step by Step
-<title>[2203.11171] Self-Consistency Improves Chain of Thought Reasoning in Language Models
-<title>[2309.05870] Phase space deformations in SUSY cosmology
-<title>[2006.08381] DreamCoder: Growing generalizable, interpretable knowledge with wake-sleep Bayesian program learning

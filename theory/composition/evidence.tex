@@ -1,0 +1,18 @@
+\section{Composition and evidence}
+Operators on typed states compose by integrating the second kernel against the first, carrying the remaining budget and all failed states. Associativity follows by summing over both intermediate variables in either order. Two states are interchangeable only relative to future observations and prices. Following partition refinement \cite{paige}, for finite deterministic systems refine terminal labels by the enabled actions, their costs and successor classes until stable. Every split increases the class count. Induction on word length shows that depth-$r$ signatures distinguish precisely the observable experiments of length at most $r$. The fixed partition is thus the coarsest preserving those experiments.
+
+\begin{lemma}[Shared derivations]\label{plans}
+In an acyclic proof network with immutable, jointly compatible, reusable events and monotone union cost, retaining inclusion-minimal sufficient event sets at each node preserves minimum cost.
+\end{lemma}
+\begin{proof}
+Leaves supply their own event sets. Alternatives take family union. Joint premises take all pairwise set unions, iterated for higher arity, adding the local event. Replacing a sufficient set by a sufficient subset produces a subset after every later union, hence never increases cost. Induct along a topological order.
+\end{proof}
+For $m$ independent binary choices with disjoint unit events all $2^m$ plans can survive. Under eviction, executing the same event twice can be mandatory. A cycle of implications without a seed derives nothing. With seeds and finite Horn rules, adding only conclusions of satisfied rules terminates, and every closed superset contains each addition by induction. This proves least closure.
+
+\begin{theorem}[Transport of partial evidence]\label{transport}
+Let $m_i$ be known cell masses summing to one, and $0\le x_i\le m_i$ initial success masses with $\sum x_i\ge p$. Suppose the subsequent conditional success bounds in each positive cell have form $z'\ge\max(0,\alpha z-\beta)$ with $\alpha,\beta\ge0$. Flatten each cell's chain to coefficients $a_i,b_i$ by starting at $(1,0)$ and updating $(a,b)\mapsto(\alpha a,\alpha b+\beta)$. The best lower bound from these inequalities alone is the cost of filling $p$ units, first into free capacities $f_i=\min(m_i,m_i b_i/a_i)$ (all free if $a_i=0$), then into remaining capacities in order of increasing $a_i$. Assume each cell chain maps the unit interval into itself at every step.
+\end{theorem}
+\begin{proof}
+Monotonicity and nonnegative offsets give the flattened map by substitution. Its mass is $\max(0,a_i x_i-m_i b_i)$. Moving mass from a higher positive marginal cost to an available lower one never increases total cost. Repeating fills the ordered segments. Equality is possible by assigning these initial masses and then realizing the minimal conditional probabilities by fresh uniform draws at each stage. This sharpness concerns only the scalar constraints.
+\end{proof}
+For a likelihood factor exceeding one the unit-interval assumption may fail. In that case intersect initial capacities with the inverse images of $[0,1]$ under every prefix lower map. These are initial intervals by monotonicity, so the same filling proof applies with truncated segments and unchanged original mass multipliers. Insufficient capacity signals inconsistent evidence. A forecast about truth cannot enter this chain as a witness probability without a scheduling argument such as Theorem~\ref{admit}.

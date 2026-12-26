@@ -1,0 +1,22 @@
+\section{When anticipation replaces search}
+Let a forecast report a bit and a claimed confidence. With no truth restriction, increasing the probability of one bit decreases that of its complement. Even zero output entropy permits a confidently wrong answer. Calibration requires conditioning on the record used for selection.
+
+\begin{proposition}[Removing a nuisance direction]\label{neutral}
+Given a record with truth probability $\eta$, sample the forecast bit with probability $\sigma(s+D)$, where $\sigma$ is logistic and $D$ is a conditionally symmetric layout offset independent of truth given the record. The draw is independent of truth given record and offset. If $s(2\eta-1)>0$ and $D$ is nonzero with positive probability, rendering at zero offset strictly improves conditional accuracy.
+\end{proposition}
+\begin{proof}
+The mean of $2\sigma(s\pm d)-1$ over the two signs is $\sinh s/(\cosh s+\cosh d)$ by direct expansion. Replacing $d$ by zero increases its magnitude in the aligned direction. Accuracy is one half plus half this signed mean times $2\eta-1$.
+\end{proof}
+Equal attention scores on $k$ signed values yield their mean. A linear readout and an independent position bias can realize this example. Statistical alignment remains an assumption. A deterministic sign decoder already correct for all offsets need not improve.
+
+\begin{theorem}[Forecast admission under a hard cap]\label{admit}
+Exactly one witness lies in the union of two disjoint lists of $n$ positions each, uniformly within its list. Conditional on the complete scheduling record the first-list probability belongs to $[l,u]$. Checks reveal only hit or miss. After affordable setup $C$ and final reserve $V$, let $t=\min(2n,\lfloor(B-C-V)/c\rfloor)$ for check cost $c>0$ and $B\ge C+V$. With an affordable fair coin the sharp worst-case success is
+\[
+ R=\frac{t}{2n}+\frac{\min(t,2n-t)}n\,d,\qquad d=\mathrm{dist}(1/2,[l,u]).
+\]
+\end{theorem}
+\begin{proof}
+Fix coins. The all-miss path can use $t$ distinct locations. If $a$ belong to the first list, success is $t/(2n)+(2a-t)(p-1/2)/n$. Randomization replaces $a$ by its mean. The extreme possible values of $2a-t$ are $\pm\min(t,2n-t)$. Choose the favorable extreme on a one-sided interval. On an interval containing one half a fair mixture equalizes and $p=1/2$ is an upper bound.
+\end{proof}
+Against a uniform blind search with $t_0$ checks the strict threshold is $2\min(t,2n-t)d>t_0-t$. This compares guarantees at a fixed record. Before paying, average valid conditional bounds over the actual record law or take a uniform lower bound. Selected records alone cannot establish the value of buying the forecast.
+\src{papers/technical_notes/inspection}
