@@ -1,0 +1,162 @@
+[
+ [
+  0,
+  "Find the area of a rectangle with sides n and n+3.",
+  [
+   17,
+   32
+  ]
+ ],
+ [
+  1,
+  "Find the volume of a cube of side n.",
+  [
+   13,
+   28
+  ]
+ ],
+ [
+  2,
+  "Find the sum of integers from 1 through n.",
+  [
+   11,
+   16
+  ]
+ ],
+ [
+  3,
+  "Count unordered pairs of distinct students among n students.",
+  [
+   12,
+   21
+  ]
+ ],
+ [
+  4,
+  "Find the area of a triangle of base 2*n and height n.",
+  [
+   12,
+   22
+  ]
+ ],
+ [
+  5,
+  "Find the volume of a box with sides n,n,2*n.",
+  [
+   7,
+   23
+  ]
+ ],
+ [
+  6,
+  "Count all two-letter strings from n letters with repetition.",
+  [
+   9,
+   15
+  ]
+ ],
+ [
+  7,
+  "Find the sum of the first n positive even integers.",
+  [
+   9,
+   16
+  ]
+ ],
+ [
+  8,
+  "Find the area of a square of side 3*n.",
+  [
+   24,
+   58
+  ]
+ ],
+ [
+  9,
+  "Count ordered triples of distinct symbols from n symbols.",
+  [
+   7,
+   13
+  ]
+ ],
+ [
+  10,
+  "Find the sum of squares from 1 through n.",
+  [
+   9,
+   16
+  ]
+ ],
+ [
+  11,
+  "Count edges of a complete undirected simple graph on n vertices.",
+  [
+   9,
+   18
+  ]
+ ],
+ [
+  12,
+  "Count all rectangles in an n by n grid of cells with sides on grid lines.",
+  [
+   16,
+   31
+  ]
+ ],
+ [
+  13,
+  "Find the sum of cubes from 1 through n.",
+  [
+   11,
+   27
+  ]
+ ],
+ [
+  14,
+  "Count all subsets of size three in an n element set.",
+  [
+   10,
+   11
+  ]
+ ],
+ [
+  15,
+  "Find the squared distance from (0,0) to (n,2*n).",
+  [
+   15,
+   34
+  ]
+ ],
+ [
+  16,
+  "Find the perimeter of a square of side n.",
+  [
+   17,
+   30
+  ]
+ ],
+ [
+  17,
+  "Count odd numbers from 1 to 2*n inclusive.",
+  [
+   11,
+   18
+  ]
+ ],
+ [
+  18,
+  "Find the distance traveled in n hours at speed 7.",
+  [
+   16,
+   26
+  ]
+ ],
+ [
+  19,
+  "Count endpoints with multiplicity of n segments.",
+  [
+   5,
+   8
+  ]
+ ]
+]

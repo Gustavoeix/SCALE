@@ -1,0 +1,19 @@
+big.jsonl primary 10
+pure 9 0 0 660 106 17.811 correct after completion []
+core 9 0 2 453 108 13.24 correct after completion [2, 10]
+linear 0
+square 2
+keyword 8
+big.jsonl control 2
+pure 2 1 1 125 16 2.687 correct after completion [19]
+core 2 0 2 85 8 1.787 correct after completion [16, 19]
+linear 2
+square 0
+keyword 2
+big.jsonl late 5
+pure 5 0 0 335 55 8.406 correct after completion []
+core 5 0 1 232 51 6.42 correct after completion [10]
+linear 0
+square 0
+keyword 3
+input output elapsed 1323 238 35.52512920598747

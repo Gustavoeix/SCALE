@@ -1,0 +1,9 @@
+squares 0 10202 114826 (4, x, [0, -x**3/3 + x**2/2 - x/6 + y, x**4/4 - x**3/6 - x**2/4 - x*y + x/6 + z])
+squares 53 43682 196175 True
+squares 89 41223 199876 True
+shear 0 465 12997 None
+shear 53 598 13852 False
+shear 89 1081 19882 False
+stretch 0 62 2184 None
+stretch 53 88 2184 False
+stretch 89 175 2344 False

@@ -1,0 +1,3 @@
+# Confirmação após painel inicial
+
+A primeira rodada teve transferências erradas. Reservar A000061–A000085 sem inspeção, blocos consecutivos de cinco em ordem original, comprimentos 5,8,14 e seis termos de teste. Congelar gate, exigir concordância em dois termos internos retidos por série e consenso das propostas que passam. Comparar com transferência auto anterior, single e SymPy find_simple_recurrence_vector. Métrica adicional de utilidade do lote igual a acertos menos erros de bloco completo, abstenção zero. Testar se o controle de erros recupera utilidade, registrando o preço em cobertura e tempo. Não ajustar novamente.

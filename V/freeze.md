@@ -1,0 +1,1 @@
+Development seed 2. Freeze 100–115 before execution. One-token constrained selection. Primary test: hint wins more paired items than it loses against base. Mask must also beat uniform survival (expected 8/16) to suggest additional model value. Fixed example control. Ten seeded draws including base on four fixed items for plurality and oracle coverage. Descriptive only. No tuning.

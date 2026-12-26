@@ -1,0 +1,9 @@
+False [('empty', 33, None), ('yes', 25, 116), ('empty', 44, None), ('yes', 10, 672), ('open', 48, None), ('open', 48, None), ('open', 48, None), ('open', 48, None), ('open', 48, None), ('open', 48, None), ('yes', 43, 18937), ('yes', 28, 248033)] 471 307.04
+True [('empty', 14, None), ('yes', 5, 116), ('empty', 15, None), ('yes', 4, 50), ('empty', 4, None), ('empty', 8, None), ('empty', 12, None), ('empty', 8, None), ('empty', 13, None), ('empty', 23, None), ('yes', 37, 35683), ('yes', 15, 181558)] 158 150.68
+False [('yes', 13, 145), ('yes', 15, 400), ('open', 48, None), ('yes', 28, 968), ('open', 48, None), ('open', 48, None), ('open', 48, None), ('open', 48, None), ('yes', 34, 89702), ('open', 48, None)] 378 571.2
+True [('yes', 3, 50), ('yes', 7, 88), ('empty', 11, None), ('yes', 30, 668), ('empty', 20, None), ('empty', 34, None), ('open', 48, None), ('empty', 34, None), ('yes', 20, 9530), ('open', 48, None)] 255 479.13
+transfer 19 3 7 [6, 8, 9]
+transfer 20 3 7 [2, 7, 10]
+transfer 24 4 5 [2, 3, 4, 8, 11]
+transfer 34 5 5 [1, 6, 7, 8, 12, 15, 16]
+transfer 36 5 5 [2, 3, 5, 6, 8, 9, 13, 14]
