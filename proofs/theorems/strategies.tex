@@ -1,0 +1,103 @@
+\clearpage
+\section{Compiling families of proofs under a deadline}
+
+Consider persistent facts with given seeds at time zero and positive ground
+rules with nonnegative prices. A firing costs its price once, irrespective
+of fan-out, and finishes one round after its last premise (empty maximum zero).
+Write $F(H)$ for minimum total price to obtain all goals by round $H\ge1$,
+with infinity for infeasibility. Discard producers of seeds and take the
+backward cone of the remaining goals. Assume the resulting premise-to-head
+graph is acyclic. An unknown leaf has no producer. This is the shared-event
+setting of Lemma~10 with an extra constraint on arrival times.
+
+\begin{theorem}[Continuation by pending maxima]\label{pending}
+Process nonseed facts in any topological order. At each cut store for
+each rule with unprocessed head the largest arrival of its processed
+premises, clipped at $H$, using $H$ for absence. Prefixes having the same
+vector have identical feasible suffix choices and incremental costs,
+provided processed goals have been checked. Keeping a cheapest prefix
+per vector recovers $F(H)$.
+
+Let $N(v)$ be the set of pending rules reading processed nonseed $v$,
+$\mathcal U$ the distinct unions of these sets including the empty union,
+and $Z_{PQ}=\1\{P\supseteq Q\}$ on $\mathcal U$. On the full domain of
+independent clipped delays the number of vectors is
+\[
+ q_H=1\quad(H=1),\qquad
+ q_H=\1^\top Z^{H-2}\1\quad(H\ge2).
+\]
+This counts a representation, without asserting reachability or minimality.
+\end{theorem}
+\begin{proof}
+Keep only the earliest producer of each derived fact in a feasible proof.
+Redundant firings cannot improve price or time. Scheduling these producers
+as early as possible can only help. At the next fact choose omission
+(unless required) or one producer with entry $a<H$. Its arrival is $a+1$.
+Check a goal before identifying time $H$ with absence for downstream use.
+Delete all rows for this head and update consuming rows by maximum.
+These operations and the new price depend only on the vector and choice.
+Induction in both directions proves the claim, including reconstruction
+by parent pointers. Smaller componentwise delays at no greater price
+also suffice for dominance.
+
+For $j=2,\ldots,H$, rows whose value is at least $j$ form
+$B_j=\bigcup_{v:x_v\ge j}N(v)$. At threshold one the set is fixed.
+Conversely for any decreasing sequence of unions choose at threshold $j$
+all $v$ with $N(v)\subseteq B_j$. These choices are nested and realize
+exactly those unions, hence define delays. Counting weak chains gives the formula.
+\end{proof}
+
+This extends neighborhood-union counting \cite{booleanwidth} to several
+thresholds. With $r$ rules, $s_i$ actual incoming states and $a_i$ choices
+including omission, a direct implementation uses
+$O((1+r)\sum_i s_i a_i)$ word operations after indexing (expected constant
+dictionary access per word) and $O((1+r)\max_i s_i+\sum_i s_i)$ words
+with shared parent pointers. The bound may be exponential. On predecessor
+ideals $I$ an exact minimum-peak order obeys
+$D(I)=\min_{v\in\max I}\max(D(I\setminus\{v\}),q_H(I))$, $D(\varnothing)=1$,
+by conditioning on the last fact. Computing all ideals or unions can defeat
+the saving. A sparse search need never enumerate the full domain.
+
+\begin{proposition}[A certificate of economical compilation]\label{nested}
+Suppose $m$ different nonseed goals each have a direct rule on seeds at
+price $d_i$ and a free rule requiring precisely $x_1,\ldots,x_i$ apart
+from seeds. The $x_i$ are distinct non-goals with unique seed-based
+producers at prices $c_i$. There are no other relevant rules. For $H\ge2$,
+\[
+ F(H)=\min_{0\le j\le m}\left(\sum_{i\le j} c_i+\sum_{i>j}d_i\right).
+\]
+Recognition, construction and witness replay take linear work in the
+incidence list with indexed sets.
+\end{proposition}
+\begin{proof}
+Bucket the free supports by size and require sizes one through $m$,
+each extending its predecessor by one. Check producer uniqueness,
+disjoint roles and all prices. The largest used free index forces its
+entire prefix, which suffices for all earlier goals. All later goals
+need direct rules. Conversely every prefix realizes its displayed price.
+Scan successive differences $c_i-d_i$ and emit its minimizing proof.
+\end{proof}
+
+If the direct closure exceeds the price cap and the reference explicitly
+joins all minimal event sets, the last join has $2^m$ incomparable
+choices (a different producer at some goal). A linear scan of retained
+sets per insertion requires at least $\binom{2^m}{2}$ comparisons.
+Admit a certified saving only when discovery plus the remaining upper
+charge is below a lower charge for the actual alternative in the same units.
+This separation is specific to enumeration. Arbitrary such supports
+also admit maximum closure \cite{picard}: give each free choice weight
+$d_i$, each prerequisite weight $-c_i$, and require its prerequisites.
+Savings over all-direct equal maximum closed weight, by the same accounting.
+
+\paragraph{Which depth changes?}
+If adjacent layers have at most $q$ states, their least-cost transfer
+matrices compose by minimum over the intermediate state of summed costs.
+Splitting a path proves the formula. A balanced product of $n$ prepared
+layers costs $O(nq^3)$ work and $O(\log(2n)\log(2q))$ parallel depth with
+binary reductions and enough processors. This concerns planning.
+For a chain of $n$ unary implications, a different checker allowing binary
+transitivity can certify the endpoint implication at height
+$\lceil\log_2 n\rceil$ by halving, then apply it to the seed. Height $h$
+covers at most $2^h$ leaves by induction, so this is sharp for that
+calculus. Original depth stays $n$, and checking all leaves still costs
+linear work. Neither bound measures neural computation.

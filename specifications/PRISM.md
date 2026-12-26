@@ -40,3 +40,9 @@ Every entry carries a mathematical domain, input and output types, side conditio
 The first defensible transfer is the evidence and resource interface plus exact operators on already typed inputs. T1–T4, G2 and adaptive redesign have additional premises. Nothing in the library establishes a generic text-to-proof parser, a cheap certificate of transformer behavior or a universal speedup.
 
 [Operator domains](../scale/README.md) · [Proof index](../proofs/README.md)
+
+### Admission after discovery
+
+* Use P1 first when closure is sufficient. On an over-price or late witness, P2_depth can retain time-compatible strategies. Accept an original event replay even when planning optimality was never independently checked. For unary segments the balance operation constructs implicit midpoint splits. An explicit round limit continues to apply to original firings.
+* Use separate before factor_product when a trusted append-only parent is available. A prior receipt can supply mandatory joins only within an immutable, checked dependency chain. Check the terminal product in the current instance even then. For unrelated data use a fresh construction.
+* The oracle interface in Theorem 27 is conditional. It cannot be invoked through a JSON payload. Its observation count excludes oracle evaluation and promise establishment.

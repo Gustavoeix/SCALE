@@ -9,6 +9,8 @@ from . import analysis as a
 from . import discrete as d
 from . import linear as l
 from .guidance import guidance
+from .partition import product, separate
+from .strategy import balance, timed_plan
 
 
 class Evidence(StrEnum):
@@ -33,6 +35,10 @@ E = Evidence
 OPS = {
     "P1": (d.horn, E.IMPLICATION),
     "P2": (d.plans, E.IMPLICATION),
+    "P2_depth": (timed_plan, E.IMPLICATION),
+    "balance": (balance, E.IMPLICATION),
+    "separate": (separate, E.EQUIVALENCE),
+    "factor_product": (product, E.WITNESS),
     "P3": (d.potential, E.BOUND),
     "P4": (d.exclusion, E.EXCLUSION),
     "P5": (d.signed, E.EQUIVALENCE),
@@ -186,7 +192,7 @@ def apply(state, name, payload, *, dependencies=(), reserve=0):
                 all(type(payload[k]) is dict for k in ("legal", "prices", "tests"))
             )
             d.require(len(payload["legal"]) <= 16 and len(payload["tests"]) <= 16)
-        if name in ("P1", "P2"):
+        if name in ("P1", "P2", "P2_depth", "balance"):
             d.require(type(payload["facts"]) is list and type(payload["rules"]) is dict)
             for key, row in payload["rules"].items():
                 d.atom(key)
@@ -202,7 +208,21 @@ def apply(state, name, payload, *, dependencies=(), reserve=0):
         if name in ("S2", "S4"):
             primary = payload["goals"] if name == "S2" else payload["nuisance"]
             d.require(0 < len(primary) <= 32 and 0 < len(primary[0]) <= 32)
-        data = fn(**json.loads(raw), tick=tick)
+        args = json.loads(raw)
+        if name in ("separate", "factor_product"):
+            d.require(set(args) == {"n", "terms"})
+            if dependencies:
+                d.require(len(dependencies) == 1)
+                entry = next(e for e in state.library if e.key == dependencies[0])
+                old = entry.receipt
+                d.require(
+                    entry.level == "operator"
+                    and old.name in ("separate", "factor_product")
+                    and old.frame == state.frame
+                )
+                tick(1 + (len(old.inputs) + len(old.output)) // 64)
+                args["parent"] = json.loads(old.inputs), json.loads(old.output)
+        data = fn(**args, tick=tick)
         if name == "P5" and "conflict" in data:
             evidence = E.EXCLUSION
         value = canonical(data)

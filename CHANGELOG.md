@@ -2,6 +2,7 @@
 
 ## MIAT 1.0
 
+- Added results 25–28, finite deadline planning, balanced implication certificates and revision of separating operators.
 - Consolidated the comparison frame, resource conventions and proof dependencies into a single monograph.
 - Distinguished supplied guidance from causal discovery, forecast accuracy from verified success and identification from expected uplift.
 - Organized the proposed mathematical operators by domain. Historical experimental records remain separate from proofs.

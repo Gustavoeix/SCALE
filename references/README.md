@@ -4,6 +4,8 @@ The [BibTeX file](../papers/MIAT/references.bib) records sources cited in the pa
 
 |Results|Mathematical background|Assessment|
 |---|---|---|
+|25–26|[Boolean-width](https://doi.org/10.1016/j.tcs.2011.05.022), layered dynamic programming, [maximum closure](https://doi.org/10.1287/mnsc.22.11.1268)|The delay-chain count and guarded compilation combine existing ideas. The comparison is with explicit enumeration.|
+|27–28|[Submodular separability](https://arxiv.org/abs/1111.6453), Sperner antichains, decision trees|The exact price and persistent-information comparison concern the specified oracle and reset model. No priority claim.|
 |1–2, 12, 14|Blackwell comparison, finite minimax, Bayes risk, integration of tails|Established arguments applied to priced menus. The terminal rule is a consequence of separation.|
 |3, 16–18|Convex order, quantization, supporting hyperplanes and parametric optimization|Specialized derivations. The hinge constant belongs to a particular worst-threshold loss. Average distortion is a different problem.|
 |4, 15|Type covering, rate distortion, vector approachability and subadditivity|Synthesis of a supplied code and a causal menu under a common work constraint. No priority claim for the formulas.|

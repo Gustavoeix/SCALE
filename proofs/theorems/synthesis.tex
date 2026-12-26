@@ -1,0 +1,141 @@
+\clearpage
+\section{Discovering an operator that constructs its successor}
+
+Let $F$ be a normalized submodular set function on a named finite set $V$.
+Exact probes return $F(S)$, with $F(\varnothing)=0$ known. A partition
+separates if $F(S)=\sum_C F(S\cap C)$ for every $S$. It is enough to
+test $\sum_C F(C)=F(V)$. Indeed disjoint slack
+$d(X,Y)=F(X)+F(Y)-F(X\cup Y)$ is nonnegative and increasing in either
+argument under disjoint enlargement, by submodularity. The gap telescopes
+into such slacks, which remain zero on restriction. See \cite{bach} for
+separability. Two separating partitions therefore separate on their common
+refinement, by substitution. A unique finest partition exists.
+
+Start with singleton blocks, or with $b$ blocks known to be indivisible
+by every separator. Write $f$ for the restriction to unions of blocks,
+with index set $U$. A revision $F'=F+G$ for normalized submodular $G$
+preserves mandatory identifications because partition gaps add. It need
+not preserve separation. Define
+\[
+ q(b)=\min\{q:\tbinom q{\lfloor q/2\rfloor}\ge b\},\qquad
+ p(b)=1+q(b)\quad (b\ge2),\qquad p(1)=0.
+\]
+
+\begin{theorem}[Testing and revising the quotient]\label{revision}
+With a trusted submodularity promise and no fresh values in hand, the
+worst-case deterministic probe cost of deciding whether the $b$ blocks
+still separate is exactly $p(b)$, even allowing arbitrary subset queries
+on the original ground set. If the finest new partition has $b'$ blocks,
+one can construct it in at most
+\[
+ p(b')+(b-b')\big(1+2q(b)+4\lceil\log_2 b\rceil\big)
+\]
+probes for $b\ge2$. A checker with the same promise and starting blocks
+needs at most $4(b-b')+p(b')$ further probes.
+\end{theorem}
+\begin{proof}
+For $b\ge2$ assign distinct $k=\lfloor q(b)/2\rfloor$ element subsets of
+$[q(b)]$ to the blocks. Row $A_j$ contains the blocks whose codes contain
+$j$. Accept stability precisely when $\sum_j f(A_j)=k f(U)$.
+Indeed greedy prefix increments $w_i$ in any order sum to $f(U)$ and
+$w(A)\le f(A)$ by diminishing returns (delete earlier elements outside $A$).
+Equality forces every row tight since the row slacks sum to zero.
+Tight sets are intersection-closed by submodularity and modularity of $w$.
+Rows containing $i$ intersect in $\{i\}$ by incomparability. Thus
+$\sum_i f(\{i\})=f(U)$. Conversely separation gives equality by counting.
+
+For necessity take a fixed separable base with exactly those indivisible
+blocks, for example the sum of negative indicators of containing each
+whole block. Choose one representative per block. Follow the transcript
+with zero increment. A query containing all representatives is essential,
+or a negative indicator of containing them all is invisible. Delete one
+such row. If the remaining representative columns satisfy $i\subseteq j$
+in incidence, the directed cut indicator of containing $i$ but missing
+$j$ is invisible even in the deleted row. Both increments are normalized
+submodular (the second is modular plus a negative containment indicator)
+and break separation. Thus the columns form an antichain. Each column of
+size $a$ appears on a uniform permutation chain of $r$ rows with probability
+$1/\binom ra$. At most one appears, so $b\le\binom r{\lfloor r/2\rfloor}$.
+This also covers adaptive queries. A single block requires no test.
+
+After failure, at most $q(b)$ complement probes find a row with positive
+cut slack. Otherwise every row cut separates and their common refinement
+is discrete. For disjoint arguments use
+\[
+ d(X,Y\mid Z)= f(Z\cup X)+f(Z\cup Y)-f(Z)-f(Z\cup X\cup Y).
+\]
+Splitting $X=X_1\sqcup X_2$ yields the sum of $d(X_1,Y\mid Z)$ and
+$d(X_2,Y\mid Z\cup X_1)$ by cancellation. Both are nonnegative.
+Keep a positive half with its proper context using two new values.
+Halve both sides successively to singletons. Any separator splitting
+these two blocks would give zero by additivity. Record the two masks
+and context, merge and repeat. Each failure costs at most the bracketed
+quantity and removes one block. At acceptance the partition separates
+and is mandatory, proving fineness. Replay checks each strict square
+and the final test. Across additive revisions at most $|V|-1$ merges
+ever occur. Old contexts remain valid by addition of square slacks.
+\end{proof}
+
+\paragraph{From tests to a reusable mathematical operation.}
+For $Z(F)=\sum_{S\subseteq V}2^{F(S)}$, separation gives
+$Z(F)=\prod_C\sum_{T\subseteq C}2^{F(T)}$ by distributing the product.
+This remains true with arbitrary modular fields. The operator comprises
+the masks, their strict links, restriction and reconstruction, and the
+test on the contracted domain. It can synthesize its successor without
+keeping stale numerical answers. Replaying all ancestral links costs up
+to $4(|V|-b')$ probes. Rebuilding codes and lifted masks naively costs
+$O(|V|\log(2b))$ bit visits per round plus $O(|V|)$ per probe.
+The local sums use $D=\sum_C(2^{|C|}-1)$ nonempty probes and $O(D)$
+arithmetic operations, charged again on independent replay. Bit lengths,
+storage, promise checks and probe implementation are separate costs.
+
+In the exact real oracle model even a supplied partition can require
+$D$ probes for the sum. At the direct sum of block functions $-|T|^2$,
+all within-block elementary squares are strict. Fewer than $D$ values
+give a linear observation map on the $D$ free nonempty coordinates
+with a nonzero kernel direction. Small perturbations of either sign
+preserve the promises and transcript. The sum is strictly convex along
+this line, since a changed local coordinate changes a global subset
+value. At least one answer changes. This argument gives no such lower
+bound for explicit arrays or bounded integers. For explicit local tables
+one can instead join interacting pairs during square validation: all
+cross-component squares vanish in every context, so telescoping each
+marginal removes all outside elements. Conversely every strict pair
+must be joined and its slack cannot cancel in a sum. This avoids a
+second discovery search when interactions are already visible.
+
+\begin{proposition}[Persistence under a common query cap]\label{persistent}
+For even $n\ge6$ let $A,B$ be a uniformly random balanced split with
+$1\in A$, $N=\binom{n-1}{n/2-1}$. At each of $T\ge2$ rounds add the
+number of partially intersected blocks to the function (initially zero).
+At one hidden uniform round $J$ from 2 to $T$, a fair coin determines
+whether to add also $\1\{S=A\}$ permanently. Ask each round whether
+a nontrivial separator exists. Retaining $n+O(1)$ bits suffices for
+certain success with $Q=n+2+6(T-1)$ probes. With at most $s$ persistent
+instance bits, including all side channels, success on the entire sequence
+under the same cap is at most, for positive integer $d$,
+\[
+ \tfrac12+\tfrac12\min\left(1,\frac{2^s(3^d-1)}{2N}+\frac Q{d(T-1)}\right).
+\]
+\end{proposition}
+\begin{proof}
+Within a block the successive increments are $1,0,\ldots,0,-1$.
+The bump decreases elementary square slack only at bottom or top $A$,
+where the first two increments in $B$ or last two in $A$ give slack one.
+Elementary inequalities telescope to submodularity. Only the planted
+cut separates initially, since every other cut splits a block. Its gap
+increases at the bump. The $n-1$ pair probes with element 1 recover
+the mask (one versus two). Check the cut with three calls, then test
+and recheck it with six per revision under the promise.
+
+Couple the two streams with common private coins. At $J$ they differ
+only on a current query at $A$. Without a hit at least one answer fails.
+On the unchanged stream fix coins per round. From each persistent state
+the first $d$ queries name at most $(3^d-1)/2$ sets in a ternary decision
+tree, even allowing historical probes. Each names at most one hidden
+$A$. Union bound over starting states. At most $Q/d$ rounds exceed $d$
+calls, giving the other term by independence of $J$. Average over coins.
+For $T=n$, $s\le n/3$ and $d=\lfloor n/4\rfloor$, the bound tends to
+one half since $N\ge2^{n-1}/n$. The separation prices access to memory.
+A competitor retaining the same mask can simulate this construction.
+\end{proof}

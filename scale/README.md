@@ -11,3 +11,5 @@ These contracts describe partial operations. The [admission specification](../sp
 - [Common certificates and exclusions](certificates/README.md) · P3 P4
 - [Guidance and inspection](complexity/README.md) · G1 G2 T3 T4
 - [Plans, revision and comparison](composition/README.md) · P2 R1 Cmp1 Cmp2
+
+[Deadline-aware planning and balanced transitivity](strategy.py) extend the derivation operations. [Partition construction](partition.py) supplies a promised-oracle interface and a separate checked local-table interface. See [admission and costs](../specifications/EXECUTION.md).

@@ -18,3 +18,10 @@ The [register](../proofs/README.md) identifies each result once. The paper inclu
 The proof of 14 uses 1. Results 5–13 supply possible inputs to that comparison. None establishes an upper bound on the full reference class by itself. Results 16–23 are optional structural certificates with their own premises. The shared numbering does not imply logical dependence.
 
 A change in tokenizer, verifier, prior, budget convention, observation law or library invalidates any dependent comparison until the changed premise is discharged. Historic cost records retain their original units. No conversion from token counts to work is assumed.
+
+## Structural synthesis audit
+
+* Shared supports alone lose arrival times. A cheaper late producer can miss a deadline that a costlier early one meets. The quotient checks processed goals before clipping, groups competing producers together and retains a parent. Its count concerns unrestricted signatures, not a width lower bound for all compilers.
+* A direct alternative at every goal can force enumeration in a particular antichain planner. Maximum closure defeats that comparison as a general hardness claim. A changed proof calculus must declare its transitivity rule before counting balanced joins.
+* A partial merger can require conditioning. The negative indicator of containing three elements has zero pair slack at the empty set. Discarding the recorded context breaks the certificate. Subtracting the same interaction can split a block, so across arbitrary changes old links require fresh verification.
+* Query optimality assumes exact values and promised submodularity. Explicit tables permit a stronger baseline during validation. The persistence separation restricts instance information between rounds. Neither result separates neural models or gives a wall-clock bound.

@@ -24,6 +24,8 @@ When can a fixed language model solve a mathematical problem that it could not s
 
 A change of presentation illustrates the central idea. Suppose a valid solution must use every label equally often. A model may favor some positions in a declaration. Under a specified response law, a single swap increases the likelihood of **every valid solution** without identifying one. Theorem 6 gives the exact condition for a robust swap. Theorem 14 asks the harder question of whether this gain survives comparison with every permitted alternative.
 
+[Compiling proof strategies](proofs/theorems/strategies.tex) and [constructing reusable partitions](proofs/theorems/synthesis.tex) connect discovery to execution. The [executable contracts](specifications/EXECUTION.md) distinguish what a finite checker verifies from what depends on an oracle promise.
+
 ## Mathematical Intelligence Amplification Theory
 
 <table>
