@@ -44,7 +44,7 @@ Work is an abstract tariff. It includes dispatch, 64-byte input and output block
 
 ## Continuations and constructors
 
-A depth-constrained P2 instance retains one cheapest prefix per vector of unfinished premise maxima. Price and round caps apply to the reconstructed original events. A named goal cannot be omitted at its processing cut. Only acyclic cones admit this planner. Resource refusal gives no infeasibility certificate. The nested-support scan is a special case with a checkable linear recognition test.
+A depth-constrained P2 instance retains one cheapest prefix per vector of unfinished premise maxima. Price and round caps apply to the reconstructed original events. A named goal cannot be omitted at its processing cut. Only acyclic cones admit this planner. Resource refusal gives no infeasibility certificate. The nested-support scan is a special case with a checkable linear recognition test. Arbitrary overlaps with one shared and one direct alternative per goal use an exact maximum-closure cut on independent prerequisites. Residual adjacency scans and augmentations are charged. The ordered fallback uses pending maxima.
 
 A separating partition on a named finite set defines a restriction, a product reconstruction and a constructor for the next quotient. The proof carries strict conditional links and a terminal separation check. New revisions must replay old links or prove a normalized submodular increment. Current values never inherit old numerical answers. Validate the observation promise separately from discovery. Explicit data may admit direct synthesis during validation.
 

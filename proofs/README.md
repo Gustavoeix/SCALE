@@ -31,4 +31,4 @@ All results assume the [comparison frame](../theory/foundations/frame.tex) where
 |25|[Continuation by pending maxima](theorems/strategies.tex)|17|10, topological order|
 |26|[A certificate of economical compilation](theorems/strategies.tex)|17|Nested supports|
 |27|[Testing and revising the quotient](theorems/synthesis.tex)|19|Submodularity, antichain bound|
-|28|[Persistence under a common query cap](theorems/synthesis.tex)|20|Partition persistence, transcript counting|
+|28|[Persistence under a common query cap](theorems/synthesis.tex)|21|Partition persistence, transcript counting|

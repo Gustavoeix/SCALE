@@ -1,6 +1,6 @@
 """P2 under a primitive round bound. Costs belong to original events."""
 
-from collections import defaultdict
+from collections import defaultdict, deque
 from graphlib import TopologicalSorter
 
 from .discrete import atom, nat, require
@@ -33,7 +33,7 @@ def _prefix(by_head, goals, rules, tick):
     if not m or len(by_head) != 2 * m or len(rules) != 3 * m:
         return
     buckets = {}
-    for g in goals:
+    for g in sorted(goals):
         if len(by_head[g]) != 2:
             return
         a, b = by_head[g]
@@ -76,12 +76,80 @@ def _prefix(by_head, goals, rules, tick):
     return price, producers[:j] + free[:j] + direct[j:]
 
 
+def _closure(by_head, goals, rules, tick):
+    """Two-level shared purchases, with arbitrary overlap. Exact integral cut."""
+    if not goals:
+        return
+    menu = {}
+    for g in sorted(goals):
+        if len(by_head[g]) != 2:
+            return
+        direct, shared = by_head[g]
+        if rules[direct][0]:
+            direct, shared = shared, direct
+        support = rules[shared][0]
+        tick(1 + len(support))
+        if rules[direct][0] or not support or support & goals:
+            return
+        for x in support:
+            if len(by_head[x]) != 1 or rules[by_head[x][0]][0]:
+                return
+        menu[g] = direct, shared
+
+    # Node names are atoms (strings), so the two terminals cannot collide.
+    source, sink = 0, 1
+    capacity = defaultdict(dict)
+
+    def arc(a, b, c):
+        capacity[a][b] = c
+        capacity[b][a] = 0
+
+    bound = 1 + sum(rules[d][2] for d, _ in menu.values())
+    for g, (direct, shared) in menu.items():
+        arc(source, g, max(0, rules[direct][2] - rules[shared][2]))
+        for x in sorted(rules[shared][0]):
+            arc(g, x, bound)
+            arc(x, sink, rules[by_head[x][0]][2])
+
+    while True:
+        seen = {source: source}
+        queue = deque([source])
+        while queue and sink not in seen:
+            u = queue.popleft()
+            tick(1 + len(capacity[u]))
+            for v, c in capacity[u].items():
+                if c and v not in seen:
+                    seen[v] = u
+                    queue.append(v)
+        if sink not in seen:
+            break
+        path = []
+        v = sink
+        while v != source:
+            path.append((seen[v], v))
+            v = seen[v]
+        tick(len(path))
+        amount = min(capacity[a][b] for a, b in path)
+        for a, b in path:
+            capacity[a][b] -= amount
+            capacity[b][a] += amount
+    selected = {
+        g for g in menu if g in seen and rules[menu[g][0]][2] > rules[menu[g][1]][2]
+    }
+    needed = {x for g in selected for x in rules[menu[g][1]][0]}
+    steps = [by_head[x][0] for x in sorted(needed)]
+    steps.extend(
+        shared if g in selected else direct for g, (direct, shared) in menu.items()
+    )
+    return sum(rules[k][2] for k in steps), steps
+
+
 def timed_plan(facts, rules, goals, limit, deadline, tick):
     require(type(goals) is list and goals and 0 < nat(deadline) <= 512)
     nat(limit)
     seeds = set(map(atom, facts))
     targets = set(map(atom, goals)) - seeds
-    raw = cone(seeds, rules, targets, tick)
+    raw = cone(seeds, rules, sorted(targets), tick)
     require(len(raw) <= 512)
     by_head = defaultdict(list)
     clean = {}
@@ -94,7 +162,13 @@ def timed_plan(facts, rules, goals, limit, deadline, tick):
         if pref is not None:
             cost, steps = pref
             require(cost <= limit)
-            return dict(steps=steps, cost=cost, method="prefix")
+            return {"steps": steps, "cost": cost, "method": "prefix"}
+
+        cut = _closure(by_head, targets, clean, tick)
+        if cut is not None:
+            cost, steps = cut
+            require(cost <= limit)
+            return {"steps": steps, "cost": cost, "method": "closure"}
 
     # Group all choices for a head. Each pending rule remembers only its
     # largest processed premise time. H is also the sentinel for absence.
@@ -143,7 +217,7 @@ def timed_plan(facts, rules, goals, limit, deadline, tick):
         tick()
         key, node = node
         steps.append(key)
-    return dict(steps=steps[::-1], cost=cost, method="pending_maxima")
+    return {"steps": steps[::-1], "cost": cost, "method": "pending_maxima"}
 
 
 def balance(facts, rules, goals, steps, tick):
@@ -186,8 +260,8 @@ def balance(facts, rules, goals, steps, tick):
         height[head] = 1 + max(
             (len(group) - 1).bit_length(), max((height[x] for x in prem), default=0)
         )
-    return dict(
-        groups=groups,
-        depth=max((depth[x] for x in goals), default=0),
-        height=max((height[x] for x in goals), default=0),
-    )
+    return {
+        "groups": groups,
+        "depth": max((depth[x] for x in goals), default=0),
+        "height": max((height[x] for x in goals), default=0),
+    }

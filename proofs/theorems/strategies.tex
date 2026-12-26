@@ -84,10 +84,36 @@ choices (a different producer at some goal). A linear scan of retained
 sets per insertion requires at least $\binom{2^m}{2}$ comparisons.
 Admit a certified saving only when discovery plus the remaining upper
 charge is below a lower charge for the actual alternative in the same units.
-This separation is specific to enumeration. Arbitrary such supports
-also admit maximum closure \cite{picard}: give each free choice weight
-$d_i$, each prerequisite weight $-c_i$, and require its prerequisites.
-Savings over all-direct equal maximum closed weight, by the same accounting.
+This separation is specific to enumeration.
+For independent optional prefix facts the cheapest representative of a
+blocked-row union $B$ omits every $v$ with $N(v)\subseteq B$.
+Indeed every omission already satisfies this containment, and adding all
+such omissions preserves the union while weakly decreasing price.
+Shared paid prerequisites invalidate the additivity of this shortcut.
+
+\paragraph{Beyond nested supports.}
+Keep independent seed-based producers, but allow arbitrary overlapping
+supports and a surcharge $h_i$ on the shared alternative. This is maximum
+closure \cite{picard}. Connect a source to each goal with capacity
+$(d_i-h_i)_+$, each goal to each required fact with capacity $1+\sum d_i$,
+and each fact to a sink with capacity $c_i$. A minimum cut cannot cross a
+requirement since isolating the source costs less. Relative to this cut
+of reference, moving a goal to the source side saves its incoming capacity
+but forces each prerequisite to be paid once. Drop any moved goal with
+zero saving and discard unused facts. Conversely every selection of
+positive-saving alternatives yields such a cut. Thus the optimum proof
+price is $\sum d_i$ minus the source capacity plus the minimum cut value.
+
+For integer capacities repeatedly augment along a shortest residual path.
+Each augmentation increases flow by at least one and preserves feasibility
+by sending its bottleneck, reversing previous flow on backward arcs.
+At termination reachable vertices give a cut with saturated outward arcs
+and no inward flow. Its capacity equals the flow by conservation, and
+every cut bounds every flow by the same accounting. With $e$ arcs and
+source capacity $C$ this gives the elementary upper bound $O(e(1+C))$
+on graph work, with $O(e)$ storage. A work cap may stop sooner without
+an optimality claim. More than one competing shared producer per goal
+requires a different argument.
 
 \paragraph{Which depth changes?}
 If adjacent layers have at most $q$ states, their least-cost transfer

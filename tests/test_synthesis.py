@@ -2,7 +2,7 @@ import json
 import unittest
 from itertools import product
 
-from scale import Frame, State, Outcome, apply
+from scale import Frame, Outcome, State, apply
 from scale.library import publish, reuse, revise
 from scale.partition import discover
 
@@ -27,7 +27,7 @@ class Construction(unittest.TestCase):
             "finish": [["x"], "y", 1],
             "other": [["x", "a"], "w", 2],
         }
-        args = dict(facts=[], rules=r, goals=["w", "y"], limit=7)
+        args = {"facts": [], "rules": r, "goals": ["w", "y"], "limit": 7}
         for deadline in [2, 3]:
             costs = []
             for flags in product([False, True], repeat=len(r)):
@@ -45,9 +45,9 @@ class Construction(unittest.TestCase):
             plan = self.checked("P2_depth", **args, deadline=deadline)
             self.assertEqual(plan["cost"], min(costs))
         for bad in [
-            dict(deadline=1),
-            dict(deadline=2, limit=5),
-            dict(deadline=2, rules={**r, "cycle": [["y"], "a", 1]}),
+            {"deadline": 1},
+            {"deadline": 2, "limit": 5},
+            {"deadline": 2, "rules": {**r, "cycle": [["y"], "a", 1]}},
         ]:
             self.assertEqual(
                 apply(self.state, "P2_depth", args | bad).outcome, Outcome.REFUSED
@@ -78,6 +78,31 @@ class Construction(unittest.TestCase):
         self.assertEqual(proof["groups"][-1], ["z"])
         self.assertEqual(len(proof["groups"]), 3)
 
+    def test_closure_overlapping_supports(self):
+        # Pricing the common prerequisite twice would select direct proofs.
+        rules = {
+            "x": [[], "x", 2],
+            "y": [[], "y", 3],
+            "z": [[], "z", 2],
+            "a": [[], "g", 5],
+            "b": [[], "h", 5],
+            "c": [[], "i", 1],
+            "aa": [["x", "y"], "g", 1],
+            "bb": [["y", "z"], "h", 1],
+            "cc": [["x"], "i", 2],
+        }
+        p = self.checked(
+            "P2_depth",
+            facts=[],
+            rules=rules,
+            goals=["g", "h", "i"],
+            deadline=2,
+            limit=10,
+        )
+        self.assertEqual(p["method"], "closure")
+        self.assertEqual(p["cost"], 10)
+        self.assertEqual(set(p["steps"]), {"x", "y", "z", "aa", "bb", "c"})
+
     def test_exact_probes(self):
         def tick(n=1):
             pass
@@ -95,10 +120,10 @@ class Construction(unittest.TestCase):
             discover(6, int.bit_count, tick, links)
 
     def test_revision_and_product(self):
-        p = dict(n=4, terms=[[[0, 2, 3], [0, 1, 1, 2, 1, 2, 2, 2]]])
+        p = {"n": 4, "terms": [[[0, 2, 3], [0, 1, 1, 2, 1, 2, 2, 2]]]}
         first = apply(self.state, "factor_product", p)
         op = publish(first.state, "split", first.receipt, "operator")
-        q = dict(n=4, terms=p["terms"] + [[[1, 2], [0, 1, 1, 1]]])
+        q = {"n": 4, "terms": p["terms"] + [[[1, 2], [0, 1, 1, 1]]]}
         step = reuse(op.state, "split", q)
         fresh = self.checked("factor_product", **q)
         self.assertEqual(fresh, json.loads(step.receipt.output))
@@ -119,7 +144,7 @@ class Construction(unittest.TestCase):
         )
         self.assertEqual(
             apply(
-                self.state, "separate", dict(n=2, terms=[[[0, 1], [0, 0, 0, 1]]])
+                self.state, "separate", {"n": 2, "terms": [[[0, 1], [0, 0, 0, 1]]]}
             ).outcome,
             Outcome.REFUSED,
         )

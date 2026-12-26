@@ -124,7 +124,7 @@ def separate(n, terms, tick, *, parent=None):
                 if not z:
                     break
                 z = (z - 1) & rest
-    return dict(blocks=sorted(blocks), links=links)
+    return {"blocks": sorted(blocks), "links": links}
 
 
 def product(n, terms, tick, *, parent=None):
