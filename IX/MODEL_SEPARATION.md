@@ -1,0 +1,39 @@
+# A fixed attention model with a provable boundary crossing
+
+## A mathematical task and an explicit machine
+
+Given $d$ rows of $n$ fair independent bits, decide the sign of the product of $(-1)^{x_{ij}}$. Equivalently find $y=b_1\oplus\cdots\oplus b_d$, where $b_i$ is row parity. The answer is a single token. The evaluator is inaccessible during reasoning. The task tests composition of exact invariants. It is deliberately elementary so that all sources of information can be tracked.
+
+Fix $d,n$ before constructing the model. Use a causal next-token network with a query position, one uniform attention head, a residual carrying a binary header $r$, a ReLU layer and two output logits. Each statement has $dn$ data positions and the query. The public renderer can activate one entire row $i$ by replacing every other position by a neutral token. This is a positional operation independent of bit values. In the original rendering only the final row is active, with $r=0$. Equivalently a full raw statement may use separate token types with inactive rows embedded as zero in the value coordinate. Both systems possess the same original data.
+
+Set queries and keys to zero. Active one tokens have value one, all other values including the query have value zero. The last causal average multiplied by $dn+1$ gives the number of active ones. Add the query residual $r$ to obtain the integer $s\in[0,n+1]$. Let
+$$f(s)=s+2\sum_{j=1}^{n}(-1)^j(s-j)_+.$$
+On consecutive unit intervals its slope alternates $1,-1$ starting at one and $f(0)=0$, so $f(s)$ equals parity on integer arguments. A linear readout of the ReLUs (including $s_+$) realizes this exactly. Logits $(0,\beta(2f(s)-1))$ with $\beta>0$ sample $r\oplus b_i$ with probability $p=(1+e^{-\beta})^{-1}$. Equivalently the response is
+$$Z=r\oplus b_i\oplus E,\qquad\Pr(E=1)=1-p.$$
+Use fresh independent decoding coins, no dropout and exact arithmetic. Put $\gamma=2p-1$. This is an explicitly constructed finite attention language model, with a binary answer vocabulary and no assertion about the weights of a pretrained transformer. The parity layer has width proportional to $n$. The construction proves existence at a fixed context size.
+
+## Access contract
+
+The renderer is a fixed transducer. It may route, mask, copy, and insert a header bit. Its streamed payload is inaccessible to the controller except through a separately metered bit inspection. No calls may encode a value-dependent mask, select parts of multiple rows, leak timing, or return logits. Controllers may perform arbitrary logic on inspected bits and sampled tokens. They have fewer than $n$ adaptive individual bit inspections in total. Raw memory traffic still counts for every copy. A read-only external controller gets the same inspection allowance. It may spend all other savings on its permitted operations. If it can inspect every copied bit instead, the separation fails, as discussed below.
+
+Reserve $d$ sequential calls, $d$ full renderings, output handling, $d$ state updates and the same inspection cap for all menus. Each rendering reads and writes $O(dn)$ symbols. A direct implementation of the final attention average and ReLUs uses $O(dn+n)$ arithmetic per call with previously defined embeddings. Charge actual model work if a full transformer implementation is used. Storage includes the input, prompt, weights and live inference workspace. No claim of advantage at equal scalar work over all algorithms is intended.
+
+**Controls.** The untransformed menu can call the same kernel up to $d$ times on the original rendering, with arbitrary processing of replies and legal inspections. The external-only menu has the renderer, inspections and arbitrary independent coins, with no access to model computations. More strongly, permit a controller to query any rows adaptively so long as some row remains entirely unqueried by the model on every path. These are specified restrictions on data flow. The solver knows the task and the model definition.
+
+## Theorem 1 · Exact response under a read restriction
+
+For $d\ge2$ every control above has accuracy at most $1/2$. With the transformed interface allowing at most $d$ single-row calls, optimal accuracy is
+$$A_d=\frac{1+\gamma^d}{2}.$$
+One controller attains it by starting at header zero, activating rows in order and using each output as the next header. Thus any threshold strictly above $1/2$ and at most $A_d$ is crossed with no extra calls. Hard deterministic decoding with the larger logit gives perfect accuracy under the same layout.
+
+**Proof.** Condition on controller coins and a realized transcript. Inspection choices impose only the recorded bit values, since every branch used only earlier observations. At least one bit remains unread in each row. For any prescribed vector of row parities, the number of completions of those inspected values is the same, by flipping one unread bit in each row whose parity must change. The likelihood of the token transcript factors by row into binary symmetric channel likelihoods after removing known headers. Thus the posterior row parities are independent given a transcript, even under adaptive querying. An unqueried row is fair and the desired total parity remains fair.
+
+On paths covering all rows under the cap each is queried once. Each posterior sign has conditional mean of magnitude $\gamma$. Independence makes the conditional mean of their product have magnitude $\gamma^d$. The best binary decision has conditional success $(1+\gamma^d)/2$. Mixing with incomplete paths cannot improve it. The proposed header recursion returns $y$ plus the parity of $d$ independent errors. Its sign bias is the product $\gamma^d$ by independence, attaining the bound. The deterministic case sets each error to zero. ∎
+
+**Competence geometry.** Within this family, for a target $\tau>1/2$ and $0<\gamma<1$ the exact depth cutoff under one call per row is
+$$d\le \frac{\log(2\tau-1)}{\log\gamma},$$
+intersected with affordable lengths and the fixed context. This follows by solving the displayed inequality with negative denominator. For several depths in a padded common model, let the public task declare how many rows participate, price one call per participating row and apply the same proof to those rows. A single prefix rule meets all its depth-specific optima. This is a tractable example of a frontier whose position depends on a parameter of the **model's logits**. More composition also compounds noise.
+
+**Where the work is done.** The renderer does not compute any parity. Replacing the kernel with independent fair tokens collapses success to one half. With the kernel and no rendering change, one missing independent sign is fatal. The gain is therefore jointly necessary for these menus. The forward attention computation supplies the count, the nonlinear readout supplies parity, and the external control makes the relevant row visible and carries the partial result. An alternative controller can set all headers to zero and XOR the replies itself with the same accuracy. The theorem establishes the importance of access to the learned or built-in local operation, not uniqueness of a particular prompt protocol.
+
+**Adversarial revision.** Grant the controller a single accumulator over the copied bit stream. It can now compute the entire answer with one XOR per bit, no model calls and $O(1)$ extra bits. This control dominates the constructed stochastic model. Similarly, a raw mode that already counts all active ones with a parity layer extending to $dn$ could collapse the task to one call. Thus the theorem is a separation of interfaces. It is not evidence of superiority to a competent general-purpose external algorithm. The next chapter replaces the read restriction by a description bound to separate a different attribution question.
